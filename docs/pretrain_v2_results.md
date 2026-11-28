@@ -135,6 +135,44 @@ p̂ in [0.3, 0.7] are relabelled with k = 64. "In range" = non-skippable with re
   could not start new steps in the job, so the two calibrations ran over ssh on their nodes. Calib labelling took
   22 min per model (`label.batch_size=8`).
 
+### d4-H pilot 扩展（2026-11-28）
+
+**正式判定 `go=true`。** 在 `pt-tree-mix-cf0.0035-s0` 上，主配对 d2-L / d4-H 按同一输入长度分布每格可用 **626** 题，达到 **500** 题的原门槛。`in-range` 仍指未被标为可跳过，且独立复标通过率落在闭区间 `[0.4, 0.6]`。以下链接指向本机工作树布局中的收据。[正式 A4](../../../tree-v1-merged/pilot_go.json) · [复现记录](../../../idea-20261121-01-d4h-label/REPRO.md)
+
+| 核验项 | 结果 | 收据 |
+|---|---|---|
+| A2 既有与扩展 pilot 测试 | **PASS**，分别通过 4 项和 7 项，墙钟 0.86 秒和 5.96 秒 | [原 pilot 测试](../../a2-test-pilot.log) · [扩展测试](../../a2-test-pilot-ext.log) |
+| A3 候选流 | **PASS**，旧 d4-H 10,000 行原序逐字段一致，新 5,000 个题目 ID 无重复，与旧池无交集。完整检查墙钟 80.71 秒 | [候选流核验](../../stream_check.json) · [计时](../../a3-stream.log) |
+| B1 同题桥接 | **PASS**，300 题，旧、新复标均值 0.4886、0.49。新减旧 `mean_diff=0.00141`，未舍入为 0.00140625，标准误 0.00519，满足 `abs(mean_diff) < 0.02` | [桥接](../../bridge-d4h-bs2-job/bridge.json) · [未舍入门槛](../../bridge-d4h-bs2-job/gate.json) |
+
+| 候选池 | 候选数 | 首轮 in-range | 复标 | 最终 in-range | 长度 6 / 7 / 8 / 9 / 10 | 命中率 |
+|---|---:|---:|---:|---:|---|---:|
+| d4-H 旧段 | 10,000 | 473 | 897 | 405 | 80 / 84 / 79 / 86 / 76 | 4.05% |
+| d4-H 新增 | 5,000 | 261 | 499 | **221** | 48 / 46 / 44 / 44 / 39 | **4.42%** |
+| d4-H 合并 | 15,000 | 734 | 1,396 | **626** | 128 / 130 / 123 / 130 / 115 | — |
+| d2-L 合并池 | 10,000 | 1,110 | 2,093 | **914** | 176 / 169 / 175 / 181 / 213 | — |
+
+B3 合并原 40,000 行与正式 B2 的 5,000 行，共 45,000 行。合并 Parquet 的 SHA256 为 `7424e8e908b7add23612975d9e525847e8dbd5671a9ab0b2d179d73f5558cc95`。S2 试跑用于估算耗时。d2-L 的题全部来自原池。[合并血缘与 d4-H 统计](../../../../data/tree-v1-merged/labels/pt-tree-mix-cf0.0035-s0.merge_meta.json) · [合并池统计](../../../tree-v1-merged/pilot_go.json)
+
+| 配对 | 两格 in-range | 共享长度分布下每格可用 | 判定 |
+|---|---|---:|---|
+| d2-L / d4-H | 914 / 626 | **626** | **go=true**，原校准配对分数 `calib_score=0.055` |
+| d2-mixed / d4-H | 961 / 626 | 626 | `secondary` 参考 |
+| d2-H / d4-H | 667 / 626 | 595 | `secondary` 参考 |
+
+| 宿主阶段 | 耗时与结果 | GPU 秒 |
+|---|---|---:|
+| S0 前置检查 | 09:00:29–09:00:31 UTC，PASS | — |
+| S1 B1 桥接 | 1,057.33 秒，PASS | 1,058 |
+| S2 B2 试跑 | 200 题，968.40 秒。外推完整 B2 为 24,210 秒，含已用时间与预留的预测为 26,840.74 秒，低于 71,077.5 秒上限 | 969 |
+| S3 完整 B2 | 5,000 题首轮、499 题复标，22,202.96 秒。采样显存峰值 11,053 MiB | 22,203 |
+| S4 B3 合并 | 15:44:24–15:44:25 UTC，PASS | — |
+| S5 正式 A4 | 起止均记录为 15:44:25 UTC，PASS | — |
+
+宿主 `x99agent` 使用一张 NVIDIA GeForce GTX 1080 Ti，UUID `GPU-b511889f-19f3-d5de-fdad-d3ef1f776278`。该作业计 24,230 GPU 秒。前两轮 B1 分别在 20.24 秒因显存不足、在 895.15 秒因前台超时结束，计 21 和 896 GPU 秒。扩展合计 25,147 GPU 秒，idea 累计 305,255 / 360,000，余 54,745 GPU 秒。S0、S4、S5 的时间来自秒级进度日志。[GPU 账本](../../accounting.json) · [选卡记录](../../../idea-20261121-01-d4h-label/artifacts/slot.log) · [进度](../../../idea-20261121-01-d4h-label/artifacts/progress.log)
+
+PI 于 07:52 批准的唯一标注参数改动为 `label.batch_size=2`，B1 按既定的同题平均差门槛验证了该配置。此次只核验 seed 0 和单一基座 `pt-tree-mix-cf0.0035-s0` 的题池供给。新增候选的命中率仍只有 4.42%，训练效果与跨 seed、跨基座的稳定性有待另行验证。[桥接配置](../../bridge-d4h-bs2-job/bridge.json) · [输入与种子](../../../idea-20261121-01-d4h-label/REPRO.md)
+
 ## Tree-v1 stage B: do trees give enough p ≈ 0.5 problems? (2026-11-16)
 
 `configs/pretrain/tree/mid.yaml`: the tree-v1 recipe (h_ratio 0.5, no H-only depth) at the full length (9500 steps),
