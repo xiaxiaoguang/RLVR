@@ -3,6 +3,8 @@
     python scripts/build_dataset.py configs/datasets/mixed_500.yaml [...more specs]
     python scripts/build_dataset.py configs/datasets/*.yaml --model-id pt-mid-s0
     python scripts/build_dataset.py configs/datasets/*.yaml --skip-unlabelled
+    python scripts/build_dataset.py configs/datasets/de_d4H_500.yaml --config <ckpt>/run_config.yaml \
+        --pool a/pilot_candidates.jsonl b/pilot_candidates.jsonl --labels-dir data/tree-v1-merged/labels
 
 Spec keys:
   name, n (int or "all"), seed
@@ -21,9 +23,16 @@ Spec keys:
                    (label.relabel_*); only relabelled problems are eligible, which shrinks the
                    winner's curse of selecting p ~ 0.5 problems on the noisy first-pass p_hat.
                    Covariate proportions still come from the whole pool.
+  exclude_skippable: false (default) | true. true: skippable problems are not eligible in any cell.
+                   `skippable` comes from the pool rows if they have it, else from the labels (by pid);
+                   an error if neither has it. Covariate proportions still come from the whole pool.
+
+--pool takes one or more files; their rows are concatenated in the order given (a pid in two
+rows is an error). Labels with a `source` column carry it into the output rows and meta.
 
 Output: data/datasets/{name}.jsonl (structural) or data/datasets/{model_id}/{name}.jsonl
-(p-based), one problem per line, plus {name}.meta.json.
+(p-based), one problem per line, plus {name}.meta.json (summary: counts by depth, group, length,
+p bin and source, mean p, and with exclude_skippable the skippable candidates excluded per cell).
 """
 from __future__ import annotations
 
@@ -48,7 +57,7 @@ class SpecError(RuntimeError):
 
 
 SPEC_KEYS = {"name", "n", "seed", "model_id", "cells", "match_covariates", "n_unique_combos",
-             "weight", "sampler", "pool_origin", "p_label"}
+             "weight", "sampler", "pool_origin", "p_label", "exclude_skippable"}
 CELL_KEYS = {"frac", "depth", "group", "p_bin", "p_range", "n_ops", "n_binary", "n_ternary", "shape_id", "max_live_values"}
 LABEL_COLS = ["pid", "p_hat", "n_correct", "k", "ci_lo", "ci_hi"]
 P_LABELS = {"first": "p_hat", "relabel": "p_hat_relabel"}
@@ -65,6 +74,8 @@ def validate_spec(spec: dict) -> None:
             errors.append(f"missing '{k}'")
     if spec.get("p_label", "first") not in P_LABELS:
         errors.append(f"p_label must be one of {list(P_LABELS)}")
+    if not isinstance(spec.get("exclude_skippable", False), bool):
+        errors.append("exclude_skippable must be true or false")
     if spec.get("weight") is not None:
         try:
             WEIGHTS.build(spec["weight"])
@@ -133,6 +144,8 @@ def build(spec: dict, pool: pd.DataFrame, labels: pd.DataFrame | None) -> pd.Dat
             if p_col not in labels:
                 raise SpecError(f"labels have no {p_col}; rerun calibrate.py with label.relabel_k > 0")
             cols = cols + list(RELABEL_COLS.values())
+        extra = ["source"] + (["skippable"] if spec.get("exclude_skippable") else [])
+        cols = cols + [c for c in extra if c in labels and c not in df]
         df = df.merge(labels[cols], on="pid", how="left")
         if df.p_hat.isna().any():
             print(f"  warning: {df.p_hat.isna().sum()} pool problems have no label; dropped")
@@ -140,6 +153,14 @@ def build(spec: dict, pool: pd.DataFrame, labels: pd.DataFrame | None) -> pd.Dat
         eligible = df[p_col].notna().to_numpy()
         if p_col != "p_hat":
             print(f"  p_label=relabel: {eligible.sum()} relabelled candidates eligible")
+    skip = None
+    if spec.get("exclude_skippable"):
+        if "skippable" not in df:
+            raise SpecError("exclude_skippable: neither the pool rows nor the labels have a skippable column")
+        if df.skippable.isna().any():
+            raise SpecError(f"exclude_skippable: {df.skippable.isna().sum()} candidates have no skippable value")
+        skip = df.skippable.astype(bool).to_numpy()
+        print(f"  exclude_skippable: {skip.sum()} of {len(df)} candidates are skippable and not eligible")
     cells = spec["cells"]
     fracs = [c["frac"] for c in cells]
     if abs(sum(fracs) - 1) > 1e-6:
@@ -149,9 +170,13 @@ def build(spec: dict, pool: pd.DataFrame, labels: pd.DataFrame | None) -> pd.Dat
     weight_fn = WEIGHTS.build(spec["weight"]) if spec.get("weight") is not None else None
     covs = spec.get("match_covariates") or []
     ref = df.groupby(covs).size() / len(df) if covs else None  # covariate proportions of the whole pool
-    parts = []
+    parts, excluded = [], []
     for ci, (cell, k) in enumerate(zip(cells, counts)):
-        sub = df[cell_mask(df, cell, p_col) & eligible]
+        mask = cell_mask(df, cell, p_col) & eligible
+        if skip is not None:
+            excluded.append(int((mask & skip).sum()))
+            mask &= ~skip
+        sub = df[mask]
         if spec.get("n_unique_combos"):
             n_combo = max(1, round(spec["n_unique_combos"] * cell["frac"]))
             combos = combination_keys(sub)
@@ -185,7 +210,10 @@ def build(spec: dict, pool: pd.DataFrame, labels: pd.DataFrame | None) -> pd.Dat
     dup = out.pid.duplicated()
     if dup.any():
         raise SpecError(f"{dup.sum()} problems fall in more than one cell; make cells disjoint")
-    return out.sample(frac=1, random_state=int(rng.integers(2**31))).reset_index(drop=True)
+    out = out.sample(frac=1, random_state=int(rng.integers(2**31))).reset_index(drop=True)
+    if skip is not None:  # read by summarize()
+        out.attrs["n_skippable_excluded_by_cell"] = excluded
+    return out
 
 
 def summarize(out: pd.DataFrame) -> dict:
@@ -200,7 +228,21 @@ def summarize(out: pd.DataFrame) -> dict:
     if "p_hat_relabel" in out:  # the estimate the selection used; mean_p above is the first pass
         s["by_p_bin_relabel"] = out.p_hat_relabel.map(p_bin).value_counts().to_dict()
         s["mean_p_relabel"] = float(out.p_hat_relabel.mean())
+    if "source" in out:
+        s["by_source"] = {k: int(v) for k, v in out.source.value_counts().sort_index().items()}
+    if "n_skippable_excluded_by_cell" in out.attrs:
+        s["n_skippable_excluded_by_cell"] = out.attrs["n_skippable_excluded_by_cell"]
     return s
+
+
+def load_pool(paths: list) -> pd.DataFrame:
+    """Candidate rows of one or more files, concatenated in the order given; no pid twice."""
+    frames = [load_frame(p) for p in paths]
+    pool = frames[0] if len(frames) == 1 else pd.concat(frames, ignore_index=True)
+    dup = pool.pid[pool.pid.duplicated()]
+    if len(dup):
+        raise SpecError(f"pool: {dup.nunique()} pids appear more than once, e.g. {dup.iloc[0]}")
+    return pool
 
 
 def main():
@@ -209,13 +251,14 @@ def main():
     ap.add_argument("--config", default=None, help="YAML overrides (paths, task) - default: registry defaults")
     ap.add_argument("--model-id", default=None, help="override spec model_id for p-based specs")
     ap.add_argument("--labels-dir", default=None, help="default: <data>/labels")
-    ap.add_argument("--pool", default=None, help="default: <data>/rl_pool/candidates.jsonl")
+    ap.add_argument("--pool", nargs="+", default=None,
+                    help="one or more candidate files, concatenated in order (default: <data>/rl_pool/candidates.jsonl)")
     ap.add_argument("--skip-unlabelled", action="store_true",
                     help="skip p-based specs whose labels file does not exist yet")
     args = ap.parse_args()
     base = load_config(args.config)
     data = resolve(base["paths"]["data"])
-    pool = load_frame(args.pool or data / "rl_pool" / "candidates.jsonl")
+    pool = load_pool(args.pool or [data / "rl_pool" / "candidates.jsonl"])
     task, _ = task_and_splits(base)
     for row in pool.to_dict("records"):
         task.from_dict(row)

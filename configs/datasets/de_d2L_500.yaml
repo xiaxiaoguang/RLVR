@@ -1,0 +1,11 @@
+# D-L arm of the D-vs-E comparison (experiments/d-vs-e/README.md): depth 2, group L, relabelled p in [0.4, 0.6]
+name: de_d2L_500
+model_id: pt-tree-mix-cf0.0035-s0
+n: 500
+seed: 0
+cells:
+  - {depth: 2, group: L, p_range: [0.4, 0.6], frac: 1.0}
+pool_origin: [pilot]
+match_covariates: [str_len]
+p_label: relabel
+exclude_skippable: true

@@ -157,6 +157,45 @@ def test_build_dataset_relabel():
     raises(BD.SpecError, BD.validate_spec, {**spec, "p_label": "second"})
 
 
+def test_build_dataset_exclude_skippable():
+    pool, labels = synthetic_pool_and_labels()
+    labels["skippable"] = np.arange(len(labels)) % 4 == 0
+    labels["source"] = np.where(np.arange(len(labels)) % 2 == 0, "pilot", "ext")
+    spec = {"name": "t", "n": 100, "seed": 0, "cells": [{"depth": 2, "group": "L", "p_range": [0.4, 0.6], "frac": 1.0}],
+            "match_covariates": ["str_len"], "pool_origin": ["base"], "p_label": "relabel"}
+    plain = BD.build(spec, pool, labels)
+    assert "skippable" not in plain and "source" in plain
+    assert plain.pid.isin(labels.pid[labels.skippable]).any()  # off: skippable problems stay eligible
+    assert plain.equals(BD.build(spec, pool, labels.drop(columns="skippable")))  # off: the column changes nothing
+    out = BD.build({**spec, "exclude_skippable": True}, pool, labels)
+    assert len(out) == 100 and not out.skippable.any()
+    assert out.str_len.value_counts().to_dict() == {L: 20 for L in range(6, 11)}  # whole-pool proportions
+    n_skip = int(((labels.p_hat_relabel == 0.5) & labels.skippable).sum())
+    s = BD.summarize(out)
+    assert s["n_skippable_excluded_by_cell"] == [n_skip] and n_skip > 0
+    assert s["by_source"] == out.source.value_counts().to_dict() and sum(s["by_source"].values()) == 100
+    # skippable taken from the pool rows when they have it: same draws
+    from_pool = BD.build({**spec, "exclude_skippable": True}, pool.assign(skippable=labels.skippable.to_numpy()),
+                         labels.drop(columns="skippable"))
+    assert from_pool.pid.tolist() == out.pid.tolist()
+    msg = raises(BD.SpecError, BD.build, {**spec, "exclude_skippable": True}, pool, labels.drop(columns="skippable"))
+    assert "skippable" in msg, msg
+    raises(BD.SpecError, BD.validate_spec, {**spec, "exclude_skippable": "yes"})
+
+
+def test_build_dataset_pool_files():
+    import tempfile
+    from rlvr.io import load_frame, write_jsonl
+    with tempfile.TemporaryDirectory() as d:
+        a, b, c = Path(d) / "a.jsonl", Path(d) / "b.jsonl", Path(d) / "c.jsonl"
+        write_jsonl(a, pool_frame({6: 3}).to_dict("records"))
+        write_jsonl(b, pool_frame({7: 2}, start=10).to_dict("records"))
+        write_jsonl(c, pool_frame({8: 2}, start=11).to_dict("records"))  # p11 is also in b
+        assert BD.load_pool([a]).equals(load_frame(a))
+        assert BD.load_pool([b, a]).pid.tolist() == ["p10", "p11", "p0", "p1", "p2"]
+        assert "more than once" in raises(BD.SpecError, BD.load_pool, [a, b, c])
+
+
 def test_matched_specs_use_relabel():
     from rlvr.config import load_yaml
     for name in ("matched_p_shallow", "matched_p_deep", "matched_p_deeper"):

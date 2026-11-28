@@ -9,8 +9,11 @@ python scripts/make_eval_sets.py --config "$CONFIG" "$@"
 python scripts/make_rl_pool.py --config "$CONFIG" "$@"
 python scripts/preview_stream.py --config "$CONFIG" --n "$PREVIEW_N" "$@"
 # Dataset builder takes config paths, not key=value overrides; generate datasets
-# separately if paths.data is overridden above.
+# separately if paths.data is overridden above. The de_*.yaml specs need their own --pool and
+# --labels-dir (experiments/d-vs-e/README.md), so they are left out here.
 if [ "$#" -eq 0 ]; then
-  python scripts/build_dataset.py configs/datasets/*.yaml --config "$CONFIG" --skip-unlabelled
+  specs=()
+  for s in configs/datasets/*.yaml; do [[ $s == */de_* ]] || specs+=("$s"); done
+  python scripts/build_dataset.py "${specs[@]}" --config "$CONFIG" --skip-unlabelled
 fi
 python scripts/report_data.py --config "$CONFIG" "$@"
