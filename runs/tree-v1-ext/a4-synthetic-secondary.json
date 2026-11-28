@@ -1,0 +1,203 @@
+{
+  "ok": true,
+  "synthetic_only": true,
+  "head_at_test": "b50e96258ecb089de3b847002aeec67bc105270e",
+  "cli_sha256": "9d87ac77ce10fc6e76e53a7534fef0829c218db084e328e358e0c2577252410c",
+  "cases": {
+    "at_threshold": {
+      "cli_exit_code": 0,
+      "total_in_range": {
+        "d2-L": 610,
+        "d4-H": 500
+      },
+      "cells": {
+        "d2-L": {
+          "n_candidates": 614,
+          "skippable_frac": 0.0016,
+          "mean_p_hat": 0.5,
+          "n_first_in_range": 613,
+          "n_relabelled": 613,
+          "n_in_range": 610,
+          "n_in_range_by_len": {
+            "6": 300,
+            "7": 310
+          },
+          "in_range_covariates": {},
+          "shared_mix_supply": 500
+        },
+        "d4-H": {
+          "n_candidates": 504,
+          "skippable_frac": 0.002,
+          "mean_p_hat": 0.5,
+          "n_first_in_range": 503,
+          "n_relabelled": 503,
+          "n_in_range": 500,
+          "n_in_range_by_len": {
+            "6": 250,
+            "7": 250
+          },
+          "in_range_covariates": {},
+          "shared_mix_supply": 500
+        }
+      },
+      "best_pair": {
+        "d": "d2-L",
+        "e": "d4-H",
+        "calib_score": 0.055,
+        "shared_mix_supply": 500,
+        "pass": true
+      },
+      "go": true,
+      "secondary": [
+        {
+          "d": "d2-mixed",
+          "e": "d4-H",
+          "shared_mix_supply": 0,
+          "n_in_range": {
+            "d2-mixed": 0,
+            "d4-H": 500
+          }
+        },
+        {
+          "d": "d2-H",
+          "e": "d4-H",
+          "shared_mix_supply": 1,
+          "n_in_range": {
+            "d2-H": 1,
+            "d4-H": 500
+          }
+        }
+      ]
+    },
+    "below_count": {
+      "cli_exit_code": 0,
+      "total_in_range": {
+        "d2-L": 600,
+        "d4-H": 499
+      },
+      "cells": {
+        "d2-L": {
+          "n_candidates": 604,
+          "skippable_frac": 0.0017,
+          "mean_p_hat": 0.5,
+          "n_first_in_range": 603,
+          "n_relabelled": 603,
+          "n_in_range": 600,
+          "n_in_range_by_len": {
+            "6": 300,
+            "7": 300
+          },
+          "in_range_covariates": {},
+          "shared_mix_supply": 499
+        },
+        "d4-H": {
+          "n_candidates": 503,
+          "skippable_frac": 0.002,
+          "mean_p_hat": 0.5,
+          "n_first_in_range": 502,
+          "n_relabelled": 502,
+          "n_in_range": 499,
+          "n_in_range_by_len": {
+            "6": 250,
+            "7": 249
+          },
+          "in_range_covariates": {},
+          "shared_mix_supply": 499
+        }
+      },
+      "best_pair": {
+        "d": "d2-L",
+        "e": "d4-H",
+        "calib_score": 0.055,
+        "shared_mix_supply": 499,
+        "pass": false
+      },
+      "go": false,
+      "secondary": [
+        {
+          "d": "d2-mixed",
+          "e": "d4-H",
+          "shared_mix_supply": 0,
+          "n_in_range": {
+            "d2-mixed": 0,
+            "d4-H": 499
+          }
+        },
+        {
+          "d": "d2-H",
+          "e": "d4-H",
+          "shared_mix_supply": 1,
+          "n_in_range": {
+            "d2-H": 1,
+            "d4-H": 499
+          }
+        }
+      ]
+    },
+    "length_limited": {
+      "cli_exit_code": 0,
+      "total_in_range": {
+        "d2-L": 700,
+        "d4-H": 600
+      },
+      "cells": {
+        "d2-L": {
+          "n_candidates": 704,
+          "skippable_frac": 0.0014,
+          "mean_p_hat": 0.5,
+          "n_first_in_range": 703,
+          "n_relabelled": 703,
+          "n_in_range": 700,
+          "n_in_range_by_len": {
+            "6": 600,
+            "7": 100
+          },
+          "in_range_covariates": {},
+          "shared_mix_supply": 200
+        },
+        "d4-H": {
+          "n_candidates": 604,
+          "skippable_frac": 0.0017,
+          "mean_p_hat": 0.5,
+          "n_first_in_range": 603,
+          "n_relabelled": 603,
+          "n_in_range": 600,
+          "n_in_range_by_len": {
+            "6": 300,
+            "7": 300
+          },
+          "in_range_covariates": {},
+          "shared_mix_supply": 200
+        }
+      },
+      "best_pair": {
+        "d": "d2-L",
+        "e": "d4-H",
+        "calib_score": 0.055,
+        "shared_mix_supply": 200,
+        "pass": false
+      },
+      "go": false,
+      "secondary": [
+        {
+          "d": "d2-mixed",
+          "e": "d4-H",
+          "shared_mix_supply": 0,
+          "n_in_range": {
+            "d2-mixed": 0,
+            "d4-H": 600
+          }
+        },
+        {
+          "d": "d2-H",
+          "e": "d4-H",
+          "shared_mix_supply": 1,
+          "n_in_range": {
+            "d2-H": 1,
+            "d4-H": 600
+          }
+        }
+      ]
+    }
+  }
+}

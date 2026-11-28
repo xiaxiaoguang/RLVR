@@ -15,6 +15,7 @@ from rlvr import pilot  # noqa: E402
 from rlvr.config import load_config, resolve  # noqa: E402
 
 CELLS = [(2, "L"), (4, "H")]
+SECONDARY_CELLS = [(2, "mixed"), (2, "H")]
 MIN_MATCHED = 500
 
 
@@ -53,10 +54,23 @@ def main(argv: list[str] | None = None) -> int:
     supply = report["pairs"][0]["shared_mix_supply"]
     for cell in report["cells"].values():
         cell["shared_mix_supply"] = supply
+
+    reference_cells = pilot.report(pool, SECONDARY_CELLS, [], p_range, MIN_MATCHED)["cells"]
+    e_stats = report["cells"][e_name]
+    secondary = []
+    for name, stats in reference_cells.items():
+        secondary.append({
+            "d": name,
+            "e": e_name,
+            "shared_mix_supply": pilot.shared_mix_supply(stats["n_in_range_by_len"], e_stats["n_in_range_by_len"]),
+            "n_in_range": {name: stats["n_in_range"], e_name: e_stats["n_in_range"]},
+        })
+
     result = {
         "model_id": model_id,
         "inputs": {"merged_labels": str(merged_path), "old_pilot": str(pilot_path), "config": str(config_path)},
         **report,
+        "secondary": secondary,
     }
     payload = json.dumps(result, indent=2, allow_nan=False) + "\n"
     out.parent.mkdir(parents=True, exist_ok=True)
