@@ -1,0 +1,66 @@
+{
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261121-01-paired-rl/main/output/rl-pt-tree-mix-cf0.0035-s0-pilot_candidates-G8-s0-paired-original/metrics.jsonl": {
+    "bytes": 305634,
+    "sha256": "5c5b14e28f95b4728a229d5d1755e18f05dd82c0ee304dbbefa02994d8a94b13"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/build.py": {
+    "bytes": 12112,
+    "sha256": "e0e30b1db30dcfb4a59100f4e2a8ea9a977b43cf7db688d6aa430c69d1e3478f"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/check-build.sh": {
+    "bytes": 225,
+    "sha256": "9dc778d1e74711f6dcebfcf29a033c230fd159333b3b74d69c63d130b4335ff0"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/common.py": {
+    "bytes": 5511,
+    "sha256": "dd948a607f8aa3facaace268562cb7e771405a5d61242d3deb82be1a996ec6cc"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/control.py": {
+    "bytes": 10252,
+    "sha256": "bf9e02026ccdb60b8f412db49e180de76292f4b1d9e7e926e58e4a9740fb9b28"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py": {
+    "bytes": 5377,
+    "sha256": "ead222c05ce169276635a6fcdb9595b4b06fff3425dc1c8d5dbf19bde8fe3ac2"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/data-summary.json": {
+    "bytes": 7307,
+    "sha256": "b24df6453da6fd15984598942362a9f2ead9c0a3ce10d0c1a8e4a44d52e6125a"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/env.sh": {
+    "bytes": 975,
+    "sha256": "a47dbac1ed1ef8b68b6421ccafeb6d9077c90315fa270610f00d6757b638c052"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/forecast.py": {
+    "bytes": 3572,
+    "sha256": "56ca2355aff7741430145c7fa6a3a978440065350848af2c43389ab504f33c6c"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/freeze.py": {
+    "bytes": 457,
+    "sha256": "d9674acecc2db389b7e9bff71f1ff3c8759d9cdc766143dce19ab1c205dc948f"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/job.sh": {
+    "bytes": 385,
+    "sha256": "32022bf381e30df9aef0013e10a68844466c6699759bae0985e0ea321cf366d4"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/receipts.py": {
+    "bytes": 9741,
+    "sha256": "c6e60ff9c689f87e2738fa4f64b4af2538d0da472511b00c1301baf5db23970b"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/supervise.py": {
+    "bytes": 13305,
+    "sha256": "f16540e56cc619f50a0a192eaff9bcbfc12153fa9b4d7b0629f82c99736d820f"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/test-control.py": {
+    "bytes": 14241,
+    "sha256": "4314ab2a3078170ed01e2e32f676e676a0df8455d50de67d91f4ce7742ad3985"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/verify.py": {
+    "bytes": 25912,
+    "sha256": "ae27c17baae0277e568f4e8f74fcc42f6dd15704500321b760a2192b746c8035"
+  },
+  "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worker.py": {
+    "bytes": 8945,
+    "sha256": "fa8e539c9aff157c93a6d5140f701cf57de0ec7ab5d1fa3f827ed68c69013685"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "pid": "ed8570636928c8de",
+    "eval_set": "probe",
+    "depth": 1,
+    "group": "H",
+    "str_len": 6,
+    "n_ops": 1,
+    "n_binary": 0,
+    "n_ternary": 1,
+    "correct": true,
+    "err_type": "ok",
+    "err_step": null,
+    "n_correct": 1,
+    "completion": "F15(oqvtdy,cwvxte,lqjgrm)=bczwno;\nA:bczwno<eos>"
+  },
+  {
+    "pid": "d59a72df17b4c834",
+    "eval_set": "probe",
+    "depth": 1,
+    "group": "H",
+    "str_len": 7,
+    "n_ops": 1,
+    "n_binary": 1,
+    "n_ternary": 0,
+    "correct": true,
+    "err_type": "ok",
+    "err_step": null,
+    "n_correct": 1,
+    "completion": "F00(hkembzr,pffoccp)=byumcyv;\nA:byumcyv<eos>"
+  }
+]

@@ -1,0 +1,6 @@
+{"case": "log-error", "ready": {"D": [{"pid": 14, "ppid": 11, "pgid": 11, "state": "S", "ignores_term": true}, {"pid": 16, "ppid": 14, "pgid": 11, "state": "S", "ignores_term": true}], "E": [{"pid": 13, "ppid": 12, "pgid": 12, "state": "S", "ignores_term": true}, {"pid": 15, "ppid": 13, "pgid": 12, "state": "S", "ignores_term": true}]}, "supervisor": {"pid": 10, "ppid": 9, "pgid": 0, "state": "T", "ignores_term": false}, "seconds_before_cutoff": 2.8747706090216525}
+{"seconds_after_cutoff": 5.173393220989965, "supervisor": {"pid": 10, "ppid": 9, "pgid": 0, "state": "T", "ignores_term": false}, "live": {"D": [], "E": []}, "leaders": {"D": {"pid": 11, "ppid": 10, "pgid": 11, "state": "Z", "ignores_term": true}, "E": {"pid": 12, "ppid": 10, "pgid": 12, "state": "Z", "ignores_term": true}}}
+cutoff-D.log bytes=96: 'cutoff leader pid=11 pgid=11 duration_s=2.999 kill_after_s=5.000 mono=435659.978548\ncutoff term '
+cutoff-E.log bytes=96: 'cutoff leader pid=12 pgid=12 duration_s=2.999 kill_after_s=5.000 mono=435659.974961\ncutoff term '
+{"guard_exit_codes": {"D": 137, "E": 137}, "whole_group_stopped": true}
+exit=0

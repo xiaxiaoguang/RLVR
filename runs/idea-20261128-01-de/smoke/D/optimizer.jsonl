@@ -1,0 +1,2 @@
+{"step":1,"state_parameter_count":111,"gradient_tensors":111,"gradients_finite":true,"parameters_and_state_finite":true,"adam_steps":[1]}
+{"step":2,"state_parameter_count":111,"gradient_tensors":111,"gradients_finite":true,"parameters_and_state_finite":true,"adam_steps":[2]}

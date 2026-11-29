@@ -1,0 +1,2 @@
+{'status': 'passed', 'cuda_used_by_check': False, 'length_quota': {7: 104, 10: 92, 6: 102, 9: 104, 8: 98}, 'dry_only': False, 'smoke_gpu_seconds': {'D': 215, 'E': 280}, 'shared_remaining_gpu_seconds': 269505, 'simultaneous_cuda_samples': 101, 'formal_fits_cap': True}
+exit=0

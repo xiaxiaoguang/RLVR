@@ -1,0 +1,302 @@
+{
+  "add_overlapping_charges": {
+    "D": 181,
+    "E": 210
+  },
+  "process_overlap_seconds": 175.5,
+  "formal_budgets": {
+    "D": 132304,
+    "E": 137305
+  },
+  "reserved_restart_rejected": true,
+  "uncertain_cleanup_charges_full": true,
+  "forecast_over_cap_rejected": true,
+  "tested_mask_preservation": true,
+  "concurrent_lock_rejected": true,
+  "durable_claim_rejected": true,
+  "atomic_ledger_restart_rejected": true,
+  "cutoff_entry": {
+    "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py",
+    "bytes": 5377,
+    "sha256": "ead222c05ce169276635a6fcdb9595b4b06fff3425dc1c8d5dbf19bde8fe3ac2",
+    "interpreter": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python",
+    "signal": "TERM",
+    "kill_after": "5s",
+    "argv_contract": [
+      "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python",
+      "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py",
+      "--signal=TERM",
+      "--kill-after=5s"
+    ]
+  },
+  "normal_exit_code": 0,
+  "normal_group_gone": true,
+  "hard_deadline_exit_codes": {
+    "D": 137,
+    "E": 137
+  },
+  "hard_deadline_finished_seconds_after_cutoff": 5.129469275998417,
+  "hard_deadline": {
+    "cutoff_mono": 435600.454310718,
+    "supervisor_signaled": false,
+    "observation_limit_seconds": 7,
+    "kill_after_seconds": 5,
+    "groups_overlapped": true,
+    "pre_mono": 435597.957791684,
+    "mid_mono": 435600.958740986,
+    "post_mono": 435605.583779994,
+    "finished_seconds_after_cutoff": 5.129469275998417,
+    "arms": {
+      "D": {
+        "pgid": 1356644,
+        "exit_code": 137,
+        "pre": {
+          "mono": 435597.955313629,
+          "unix": 1795895920.7133203,
+          "members": [
+            {
+              "pid": 1356644,
+              "pgid": 1356644,
+              "ppid": 1356641,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py --signal=TERM --kill-after=5s 2.999s /work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356646,
+              "pgid": 1356644,
+              "ppid": 1356644,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356648,
+              "pgid": 1356644,
+              "ppid": 1356646,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import time;time.sleep(60)"
+            }
+          ]
+        },
+        "mid": {
+          "mono": 435600.958740986,
+          "unix": 1795895923.716747,
+          "members": [
+            {
+              "pid": 1356644,
+              "pgid": 1356644,
+              "ppid": 1356641,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py --signal=TERM --kill-after=5s 2.999s /work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356646,
+              "pgid": 1356644,
+              "ppid": 1356644,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356648,
+              "pgid": 1356644,
+              "ppid": 1356646,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import time;time.sleep(60)"
+            }
+          ]
+        },
+        "post": {
+          "mono": 435605.583779994,
+          "unix": 1795895928.34179,
+          "members": []
+        }
+      },
+      "E": {
+        "pgid": 1356645,
+        "exit_code": 137,
+        "pre": {
+          "mono": 435597.957791684,
+          "unix": 1795895920.7157974,
+          "members": [
+            {
+              "pid": 1356645,
+              "pgid": 1356645,
+              "ppid": 1356641,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py --signal=TERM --kill-after=5s 2.999s /work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356647,
+              "pgid": 1356645,
+              "ppid": 1356645,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356649,
+              "pgid": 1356645,
+              "ppid": 1356647,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import time;time.sleep(60)"
+            }
+          ]
+        },
+        "mid": {
+          "mono": 435600.959857973,
+          "unix": 1795895923.7178638,
+          "members": [
+            {
+              "pid": 1356645,
+              "pgid": 1356645,
+              "ppid": 1356641,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py --signal=TERM --kill-after=5s 2.999s /work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356647,
+              "pgid": 1356645,
+              "ppid": 1356645,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356649,
+              "pgid": 1356645,
+              "ppid": 1356647,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import time;time.sleep(60)"
+            }
+          ]
+        },
+        "post": {
+          "mono": 435605.583779994,
+          "unix": 1795895928.3431983,
+          "members": []
+        }
+      }
+    }
+  },
+  "cutoff_groups_gone": true,
+  "interrupted_group_gone": true,
+  "log_limit": {
+    "file_size_limit_bytes": 96,
+    "supervisor_signaled": false,
+    "supervisor_stopped": true,
+    "supervisor_state": "T",
+    "observation_limit_seconds": 7,
+    "cutoff_mono": 435612.105225079,
+    "pre_mono": 435609.167427095,
+    "post_mono": 435617.242699108,
+    "finished_seconds_after_cutoff": 5.1374740290339105,
+    "exit_codes": {
+      "D": 137,
+      "E": 137
+    },
+    "log_bytes": {
+      "D": 96,
+      "E": 96
+    },
+    "logs": {
+      "D": {
+        "bytes": 96,
+        "text": "cutoff leader pid=1356654 pgid=1356654 duration_s=2.999 kill_after_s=5.000 mono=435609.134156\ncu"
+      },
+      "E": {
+        "bytes": 96,
+        "text": "cutoff leader pid=1356655 pgid=1356655 duration_s=2.999 kill_after_s=5.000 mono=435609.138985\ncu"
+      }
+    },
+    "arms": {
+      "D": {
+        "pgid": 1356654,
+        "pre": {
+          "mono": 435609.167427095,
+          "unix": 1795895931.9254344,
+          "members": [
+            {
+              "pid": 1356654,
+              "pgid": 1356654,
+              "ppid": 1356653,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py --signal=TERM --kill-after=5s 2.999s /work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356656,
+              "pgid": 1356654,
+              "ppid": 1356654,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356658,
+              "pgid": 1356654,
+              "ppid": 1356656,
+              "state": "R",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import time;time.sleep(60)"
+            }
+          ]
+        },
+        "post": {
+          "mono": 435617.242699108,
+          "unix": 1795895940.0007098,
+          "members": []
+        }
+      },
+      "E": {
+        "pgid": 1356655,
+        "pre": {
+          "mono": 435609.167427095,
+          "unix": 1795895931.9261975,
+          "members": [
+            {
+              "pid": 1356655,
+              "pgid": 1356655,
+              "ppid": 1356653,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py --signal=TERM --kill-after=5s 2.999s /work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356657,
+              "pgid": 1356655,
+              "ppid": 1356655,
+              "state": "S",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import signal,subprocess,sys,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)']);time.sleep(60)"
+            },
+            {
+              "pid": 1356659,
+              "pgid": 1356655,
+              "ppid": 1356657,
+              "state": "R",
+              "comm": "python",
+              "cmdline": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python -c import time;time.sleep(60)"
+            }
+          ]
+        },
+        "post": {
+          "mono": 435617.242699108,
+          "unix": 1795895940.0023468,
+          "members": []
+        }
+      }
+    }
+  },
+  "passed": true,
+  "cuda_used": false,
+  "wall_seconds": 19.880379504989833
+}

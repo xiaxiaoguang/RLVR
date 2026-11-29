@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/verify.py", line 348, in <module>
+    main()
+  File "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/verify.py", line 331, in main
+    need((RUN / "control-tests.json").is_file(), "CPU cutoff receipt missing, inspect control-attempt*.log")
+  File "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/common.py", line 47, in need
+    raise RuntimeError(detail)
+RuntimeError: CPU cutoff receipt missing, inspect control-attempt*.log
+
+real	0m9.924s
+user	0m9.277s
+sys	0m0.647s
+check-build exit_code=1

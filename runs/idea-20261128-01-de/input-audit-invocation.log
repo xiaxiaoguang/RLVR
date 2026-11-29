@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+  File "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/verify.py", line 53, in verify_configs
+    need(cfg == yaml.safe_load(config_path("formal", arm, resolved=True).read_text()), f"{arm} resolved formal")
+  File "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/common.py", line 47, in need
+    raise RuntimeError(detail)
+RuntimeError: D resolved formal

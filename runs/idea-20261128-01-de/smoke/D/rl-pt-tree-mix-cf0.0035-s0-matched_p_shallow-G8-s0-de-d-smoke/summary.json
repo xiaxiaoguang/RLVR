@@ -1,0 +1,49 @@
+{
+ "run_name": "rl-pt-tree-mix-cf0.0035-s0-matched_p_shallow-G8-s0-de-d-smoke",
+ "model_id": "pt-tree-mix-cf0.0035-s0",
+ "base": "/home/lab_admin/workspace/RLVR/checkpoints/tree-v1/pt-tree-mix-cf0.0035-s0",
+ "dataset": "matched_p_shallow",
+ "n_problems": 500,
+ "sampler": "static",
+ "p_init": "none",
+ "seed": 0,
+ "tag": "de-d-smoke",
+ "group_size": 8,
+ "prompts_per_step": 64,
+ "steps": 2,
+ "rollouts": 1024,
+ "lr": 1e-05,
+ "git_commit": "9812e43c8e6ae69969b6790948070c08238a1367",
+ "minutes": 3.3565452079337166,
+ "eval_minutes": 0.02180547169991769,
+ "gpu_mem_gb": 2.376188278198242,
+ "eval_gpu_mem_gb": 1.2994589805603027,
+ "train_reward_first": 0.505859375,
+ "train_reward_last": 0.505859375,
+ "signal_frac_mean": 1.0,
+ "eval_first": {
+  "probe": {
+   "all": 1.0,
+   "d1": 1.0
+  }
+ },
+ "eval_final": {
+  "probe": {
+   "all": 1.0,
+   "d1": 1.0
+  }
+ },
+ "steps_first": {
+  "probe": {
+   "step_score": 1.0,
+   "step_frac": 1.0
+  }
+ },
+ "steps_final": {
+  "probe": {
+   "step_score": 1.0,
+   "step_frac": 1.0
+  }
+ },
+ "ckpt": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/smoke/D/rl-pt-tree-mix-cf0.0035-s0-matched_p_shallow-G8-s0-de-d-smoke/ckpt/step-2"
+}

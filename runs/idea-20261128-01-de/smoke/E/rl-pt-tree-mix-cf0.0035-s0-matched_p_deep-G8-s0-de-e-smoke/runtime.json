@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "precision": "fp32",
+  "torch": "2.8.0+cu126",
+  "cuda_runtime": "12.6",
+  "cuda_visible_devices": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "capability": [
+    6,
+    1
+  ]
+}

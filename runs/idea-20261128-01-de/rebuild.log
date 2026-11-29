@@ -1,0 +1,54 @@
+candidate_join: 45000
+eval_counts:
+  E1: 1200
+  E2: 1800
+  E3: 900
+  E4: 800
+  probe: 575
+length_quotas:
+  6: 102
+  7: 104
+  8: 98
+  9: 104
+  10: 92
+exclusions:
+  D:
+    candidates: 10000
+    skippable: 928
+    skippable_share: 0.0928
+    missing_relabel_among_non_skippable: 6979
+    outside_range_among_non_skippable: 1179
+    excluded_total: 9086
+    excluded_share: 0.9086
+    eligible: 914
+    eligible_by_length:
+      6: 176
+      7: 169
+      8: 175
+      9: 181
+      10: 213
+  E:
+    candidates: 15000
+    skippable: 3060
+    skippable_share: 0.204
+    missing_relabel_among_non_skippable: 10544
+    outside_range_among_non_skippable: 770
+    excluded_total: 14374
+    excluded_share: 0.9582666666666667
+    eligible: 626
+    eligible_by_length:
+      6: 128
+      7: 130
+      8: 123
+      9: 130
+      10: 115
+
+
+real	0m16.990s
+user	0m16.264s
+sys	0m0.725s
+256dbd64e3520c311323a5d813b08c77c48ac37603867705b1a0455644ee7b87  /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/datasets/matched_p_shallow.jsonl
+71849e6609f764049b6ad337b8831dd233fa0bb7cae9d0245dfe0f487bffce2b  /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/datasets/matched_p_deep.jsonl
+6dfad4ffd80cf24debc6fa3fee842b3b92aab9452319d70d87ad5f3a2a13e5cc  /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/order/expected-D.jsonl
+8ca5fa32050d080db6533412eaf13bffeecd364e218fefce75cde8ec22381ae4  /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/order/expected-E.jsonl
+rebuild byte comparisons passed

@@ -1,0 +1,39 @@
+{
+  "host": "x99agent",
+  "pid": 1356893,
+  "pgid": 1356883,
+  "arm": "E",
+  "cuda_visible_devices": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+  "device_count": 1,
+  "driver_uuid": "b511889f-19f3-d5de-fdad-d3ef1f776278",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "capability": [
+    6,
+    1
+  ],
+  "torch": "2.8.0+cu126",
+  "cuda_runtime": "12.6",
+  "pre_cuda_nvml": {
+    "cards": [
+      {
+        "index": 0,
+        "uuid": "GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9",
+        "pci": "00000000:01:00.0",
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "total_mib": 11264,
+        "used_mib": 15,
+        "utilization_pct": 0
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+        "pci": "00000000:06:00.0",
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "total_mib": 11264,
+        "used_mib": 3,
+        "utilization_pct": 0
+      }
+    ],
+    "apps": []
+  }
+}

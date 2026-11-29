@@ -1,0 +1,102 @@
+{
+  "head": "9812e43c8e6ae69969b6790948070c08238a1367",
+  "tree": "2613b7d5f27a17a3fc0a7801e97dc11e6d12626f",
+  "cwd": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree",
+  "python": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python",
+  "modules": {
+    "rlvr": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/__init__.py",
+      "bytes": 154,
+      "sha256": "dc8d22d924c212f89c87ed65e5385ac362d3d814a749b706cb4683e738432375"
+    },
+    "rlvr.config": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/config.py",
+      "bytes": 3227,
+      "sha256": "e26a703950f10ec48742f363a1b974a95cb374489b67c6479923d207524abd2f"
+    },
+    "rlvr.difficulty": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/difficulty.py",
+      "bytes": 2282,
+      "sha256": "63c80c588f3b7b091a99ef4af5a809ec2c98a089c2cc9c09c9ea0c03667131fc"
+    },
+    "rlvr.evaluate": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/evaluate.py",
+      "bytes": 7093,
+      "sha256": "6a8a627978c2372d7b0c5302718b899f9910113b0a9986b3d55df13b88106363"
+    },
+    "rlvr.grpo": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/grpo.py",
+      "bytes": 6750,
+      "sha256": "b3049d57a0c77641619976ae8f158b20738de41c4bfeb4f6bf736597806a66f2"
+    },
+    "rlvr.io": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/io.py",
+      "bytes": 2425,
+      "sha256": "7f10a35aeb87365684361b8773ca57f5cb196ab339552c070657c3ea0e6f8323"
+    },
+    "rlvr.model": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/model.py",
+      "bytes": 8273,
+      "sha256": "e8a3d4d05053aab1265bedaf5e28b4e1488a0e1d532bc3544a71c634f8c9a620"
+    },
+    "rlvr.params": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/params.py",
+      "bytes": 24450,
+      "sha256": "ee882369be8f032d907c995d3b0f804576bbfa62fedf0b72d22cdec4a4631a51"
+    },
+    "rlvr.precision": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/precision.py",
+      "bytes": 773,
+      "sha256": "2d90f9d37495618ab8f219572d4f19b9c8279f594cc15446032fea829d3ef453"
+    },
+    "rlvr.registry": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/registry.py",
+      "bytes": 2535,
+      "sha256": "ba9dff4bc5be608eeaadef2c49db8e473bcc0d4696efda58f66f68e008b596f9"
+    },
+    "rlvr.rewards": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/rewards.py",
+      "bytes": 939,
+      "sha256": "9d65a24374339fa1a813aa35b2f2aeaf06deda577e3692b1808a3a426dfb4087"
+    },
+    "rlvr.sampler": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/sampler.py",
+      "bytes": 5780,
+      "sha256": "efe6136b401fd1b8d9b90270fc4121f8b2b716fc7c3cac35670d7e6e794c7344"
+    },
+    "rlvr.splits": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/splits.py",
+      "bytes": 3918,
+      "sha256": "a5bef7fcc02b4187266e7907402ba6cf7441670b3a5c01572445826a4d669a67"
+    },
+    "rlvr.steps": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/steps.py",
+      "bytes": 2434,
+      "sha256": "fbce82a3e704a526a06baedffa58e5d4ffac012548e08ba3a3113e527a5f591e"
+    },
+    "rlvr.task": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/task.py",
+      "bytes": 10207,
+      "sha256": "164fdcb612411a65fb281555bddb9644d2d672320422fc93ca2c9641e6aafb0c"
+    },
+    "rlvr.tokenizer": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/rlvr/tokenizer.py",
+      "bytes": 2326,
+      "sha256": "487befcca67ff369ff86292ba92df487e9cb2ab95f3c8f0a2c417e7d12a00b2c"
+    },
+    "scripts.grpo": {
+      "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/scripts/grpo.py",
+      "bytes": 23177,
+      "sha256": "8b35a91747275fe8e34b5cf192cfe9288f39279fea2ff2f848db01fec4119e2c"
+    }
+  },
+  "torch": {
+    "version": "2.8.0+cu126",
+    "path": "/work/users/lab_admin/envs/RLVR-rl1080/.venv/lib/python3.11/site-packages/torch/__init__.py"
+  },
+  "worker": {
+    "path": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worker.py",
+    "bytes": 8945,
+    "sha256": "fa8e539c9aff157c93a6d5140f701cf57de0ec7ab5d1fa3f827ed68c69013685"
+  }
+}

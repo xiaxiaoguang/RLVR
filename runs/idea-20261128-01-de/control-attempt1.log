@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/test-control.py", line 80, in <module>
+    test()
+  File "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/test-control.py", line 63, in test
+    need(all(v in (124, 137, -9) for v in ends.values()) and
+  File "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/common.py", line 47, in need
+    raise RuntimeError(detail)
+RuntimeError: hard cutoff left running descendants

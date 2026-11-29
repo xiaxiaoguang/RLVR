@@ -1,0 +1,58 @@
+{
+  "reference_summary": "/home/lab_admin/workspace/RLVR/runs/idea-20261121-01-paired-rl/main/output/rl-pt-tree-mix-cf0.0035-s0-pilot_candidates-G8-s0-paired-original/summary.json",
+  "reference_metrics": "/home/lab_admin/workspace/RLVR/runs/idea-20261121-01-paired-rl/main/output/rl-pt-tree-mix-cf0.0035-s0-pilot_candidates-G8-s0-paired-original/metrics.jsonl",
+  "arms": {
+    "D": {
+      "rollout_seconds_by_step": [
+        88.20602552499622,
+        87.52067552501103
+      ],
+      "update_seconds_by_step": [
+        13.035370915022213,
+        10.664367727003992
+      ],
+      "smoke_probe_seconds": 1.3083283019950613,
+      "mean_train_seconds_per_step": 99.71321984601673,
+      "projected_training_seconds": 49856.609923008364,
+      "projected_formal_eval_seconds": 75884.01800742302,
+      "prior_trainer_residual_seconds": 11.210091600121814,
+      "observed_smoke_residual_seconds": 14.042374753917102,
+      "shutdown_seconds": 30,
+      "projected_seconds": 125795.88039678542,
+      "two_step_fast_slow_sensitivity_seconds": [
+        125031.79209978456,
+        126559.96869378627
+      ]
+    },
+    "E": {
+      "rollout_seconds_by_step": [
+        113.60098092298722,
+        115.41010405798443
+      ],
+      "update_seconds_by_step": [
+        16.687227026966866,
+        13.006383216998074
+      ],
+      "smoke_probe_seconds": 1.2695154250250198,
+      "mean_train_seconds_per_step": 129.3523476124683,
+      "projected_training_seconds": 64676.17380623415,
+      "projected_formal_eval_seconds": 75884.01800742302,
+      "prior_trainer_residual_seconds": 11.210091600121814,
+      "observed_smoke_residual_seconds": 19.988950829021633,
+      "shutdown_seconds": 30,
+      "projected_seconds": 140621.39085608633,
+      "two_step_fast_slow_sensitivity_seconds": [
+        140153.46068734344,
+        141089.32102482923
+      ]
+    }
+  },
+  "smoke_charged_seconds": 495,
+  "prior_formal_eval_seconds_per_arm": 75884.01800742302,
+  "required_formal_gpu_seconds": 266418,
+  "required_with_smokes": 266913,
+  "remaining_after_smokes_seconds": 269505,
+  "gap_to_cap_seconds": 0,
+  "fits_cap": true,
+  "cap_seconds": 270000
+}

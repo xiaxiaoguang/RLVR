@@ -1,0 +1,12 @@
+## eval-step-score...remotes/origin/eval-step-score [ahead 4]
+852762e052878527553b343fe57d7d4952a44d41
+## HEAD (no branch)
+?? configs/datasets/de-cf0.0035/matched_p_deep.yaml
+?? configs/datasets/de-cf0.0035/matched_p_shallow.yaml
+9812e43c8e6ae69969b6790948070c08238a1367
+2613b7d5f27a17a3fc0a7801e97dc11e6d12626f
+/home/lab_admin/workspace/RLVR                                                   852762e [eval-step-score]
+/home/lab_admin/workspace/RLVR-master                                            54ae19d [master]
+/home/lab_admin/workspace/RLVR/runs/idea-20261121-01-branch-integration/worktree 2f22119 [integration/idea-20261121-01]
+/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree                 9812e43 (detached HEAD)
+/home/lab_admin/workspace/RLVR/runs/tree-v1-ext/worktree                         9812e43 [ext-d4h]

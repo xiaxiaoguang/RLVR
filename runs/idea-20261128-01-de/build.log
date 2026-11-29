@@ -1,0 +1,45 @@
+candidate_join: 45000
+eval_counts:
+  E1: 1200
+  E2: 1800
+  E3: 900
+  E4: 800
+  probe: 575
+length_quotas:
+  6: 102
+  7: 104
+  8: 98
+  9: 104
+  10: 92
+exclusions:
+  D:
+    candidates: 10000
+    skippable: 928
+    skippable_share: 0.0928
+    missing_relabel_among_non_skippable: 6979
+    outside_range_among_non_skippable: 1179
+    excluded_total: 9086
+    excluded_share: 0.9086
+    eligible: 914
+    eligible_by_length:
+      6: 176
+      7: 169
+      8: 175
+      9: 181
+      10: 213
+  E:
+    candidates: 15000
+    skippable: 3060
+    skippable_share: 0.204
+    missing_relabel_among_non_skippable: 10544
+    outside_range_among_non_skippable: 770
+    excluded_total: 14374
+    excluded_share: 0.9582666666666667
+    eligible: 626
+    eligible_by_length:
+      6: 128
+      7: 130
+      8: 123
+      9: 130
+      10: 115
+

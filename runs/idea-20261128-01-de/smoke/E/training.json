@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "mode": "smoke",
+  "arm": "E",
+  "base_sha256": "6476c96d6a50ce809791379f64cd1d93332ba031d7c1f5a29077b84201c13ee8",
+  "entry_point": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree/scripts/grpo.py:main",
+  "head": "9812e43c8e6ae69969b6790948070c08238a1367",
+  "sampling_steps": 2,
+  "optimizer_steps": 2,
+  "device": "cuda",
+  "dtype": "fp32",
+  "cuda_visible_devices": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+  "initial_digest": "693bae08fbaad899abe09e4da6ebbf868fae8be0919b78fcfd804fd118860649",
+  "final_policy_digest": "42d9374c146938939b5a1684f2a49fd23ef67c82de860a5c0bec6d64a8f78abd",
+  "final_ref_digest": "693bae08fbaad899abe09e4da6ebbf868fae8be0919b78fcfd804fd118860649",
+  "reloaded_digest": "42d9374c146938939b5a1684f2a49fd23ef67c82de860a5c0bec6d64a8f78abd",
+  "checkpoint": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/smoke/E/rl-pt-tree-mix-cf0.0035-s0-matched_p_deep-G8-s0-de-e-smoke/ckpt/step-2",
+  "checkpoint_weights": {
+    "bytes": 340128712,
+    "sha256": "3a9384228685dbf970d6c90bb060d03f1747170b98db387aa57844dfaa71eaad"
+  },
+  "summary": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/smoke/E/rl-pt-tree-mix-cf0.0035-s0-matched_p_deep-G8-s0-de-e-smoke/summary.json",
+  "worker_seconds": 278.92123957001604
+}

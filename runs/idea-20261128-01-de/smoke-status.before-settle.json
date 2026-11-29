@@ -1,0 +1,215 @@
+{
+  "mode": "smoke",
+  "host": "x99agent",
+  "state": "failed",
+  "budget_seconds": {
+    "D": 900,
+    "E": 900
+  },
+  "charged_seconds": {
+    "D": 215,
+    "E": 280
+  },
+  "reserved_monotonic_s": 433442.480622787,
+  "reserved_unix": 1795893765.2423553,
+  "inputs": {
+    "bytes": 21972,
+    "sha256": "1a11b88404e497d63968d92e09fb52612e628724d4435e3c7574cb30d30610cc"
+  },
+  "runner": {
+    "bytes": 2962,
+    "sha256": "69428244cf0c44be9427f8d00cd73c8d8c81887705454aa8a17677ec05e3e985"
+  },
+  "assignment": {
+    "D": "GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9",
+    "E": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278"
+  },
+  "scheduler_mask": null,
+  "scheduler_device_order": null,
+  "shutdown_margin_seconds": 30,
+  "arms": {
+    "D": {
+      "uuid": "GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9",
+      "pgid": 1353930,
+      "spawn_offset_s": 0.07244725897908211,
+      "spawn_unix": 1795893765.311841,
+      "cutoff_offset_s": 870,
+      "argv": [
+        "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python",
+        "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "869.927s",
+        "uv",
+        "run",
+        "--project",
+        "/work/users/lab_admin/envs/RLVR-rl1080",
+        "--frozen",
+        "--offline",
+        "--no-sync",
+        "python",
+        "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worker.py",
+        "smoke",
+        "D",
+        "GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9"
+      ],
+      "cwd": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree",
+      "exit_observed_offset_s": 214.7094091369654,
+      "cleanup_verified": true,
+      "post_cleanup_nvml": {
+        "cards": [
+          {
+            "index": 0,
+            "uuid": "GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9",
+            "pci": "00000000:01:00.0",
+            "name": "NVIDIA GeForce GTX 1080 Ti",
+            "total_mib": 11264,
+            "used_mib": 13,
+            "utilization_pct": 47
+          },
+          {
+            "index": 1,
+            "uuid": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+            "pci": "00000000:06:00.0",
+            "name": "NVIDIA GeForce GTX 1080 Ti",
+            "total_mib": 11264,
+            "used_mib": 2405,
+            "utilization_pct": 66
+          }
+        ],
+        "apps": [
+          {
+            "uuid": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+            "pid": 1353941
+          }
+        ]
+      },
+      "remaining_owned_pids": [],
+      "unattributed_pids": [],
+      "ended_unix": 1795893980.0157695,
+      "elapsed_seconds": 214.77714274794562,
+      "returncode": 0,
+      "charged_seconds": 215
+    },
+    "E": {
+      "uuid": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+      "pgid": 1353931,
+      "spawn_offset_s": 0.07321971497731283,
+      "spawn_unix": 1795893765.312392,
+      "cutoff_offset_s": 870,
+      "argv": [
+        "/work/users/lab_admin/envs/RLVR-rl1080/.venv/bin/python",
+        "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/cutoff.py",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "869.926s",
+        "uv",
+        "run",
+        "--project",
+        "/work/users/lab_admin/envs/RLVR-rl1080",
+        "--frozen",
+        "--offline",
+        "--no-sync",
+        "python",
+        "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worker.py",
+        "smoke",
+        "E",
+        "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278"
+      ],
+      "cwd": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/worktree",
+      "exit_observed_offset_s": 279.89616560499417,
+      "cleanup_verified": true,
+      "post_cleanup_nvml": {
+        "cards": [
+          {
+            "index": 0,
+            "uuid": "GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9",
+            "pci": "00000000:01:00.0",
+            "name": "NVIDIA GeForce GTX 1080 Ti",
+            "total_mib": 11264,
+            "used_mib": 13,
+            "utilization_pct": 0
+          },
+          {
+            "index": 1,
+            "uuid": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+            "pci": "00000000:06:00.0",
+            "name": "NVIDIA GeForce GTX 1080 Ti",
+            "total_mib": 11264,
+            "used_mib": 3,
+            "utilization_pct": 0
+          }
+        ],
+        "apps": []
+      },
+      "remaining_owned_pids": [],
+      "unattributed_pids": [],
+      "ended_unix": 1795894045.2017887,
+      "elapsed_seconds": 279.96316147898324,
+      "returncode": 0,
+      "charged_seconds": 280
+    }
+  },
+  "pre_spawn_nvml": {
+    "cards": [
+      {
+        "index": 0,
+        "uuid": "GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9",
+        "pci": "00000000:01:00.0",
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "total_mib": 11264,
+        "used_mib": 13,
+        "utilization_pct": 0
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+        "pci": "00000000:06:00.0",
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "total_mib": 11264,
+        "used_mib": 3,
+        "utilization_pct": 0
+      }
+    ],
+    "apps": []
+  },
+  "startup_nvml": {
+    "cards": [
+      {
+        "index": 0,
+        "uuid": "GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9",
+        "pci": "00000000:01:00.0",
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "total_mib": 11264,
+        "used_mib": 13,
+        "utilization_pct": 0
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-b511889f-19f3-d5de-fdad-d3ef1f776278",
+        "pci": "00000000:06:00.0",
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "total_mib": 11264,
+        "used_mib": 3,
+        "utilization_pct": 0
+      }
+    ],
+    "apps": []
+  },
+  "disk": {
+    "df_h": "Filesystem                         Size  Used Avail Use% Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv   98G   41G   52G  45% /\n/dev/sdb                           3.6T  179G  3.3T   6% /data\n",
+    "minimum_data_gib": 3,
+    "root_bytes": 55822254080,
+    "data_bytes": 3545181585408
+  },
+  "charged_pair_gpu_seconds": 495,
+  "failures": [
+    "RuntimeError: actual config mismatch: /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/smoke/D"
+  ],
+  "process_overlap_seconds": 214.6361894219881,
+  "simultaneous_cuda_samples": 101,
+  "simultaneous_cuda_sample_span_seconds": 206.36943750601495,
+  "settled_unix": 1795894045.301925,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/supervise.py\", line 200, in run_pair\n    statuses[arm][\"training\"] = check_training(mode, arm, inputs, uuid)\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/receipts.py\", line 67, in check_training\n    need(actual_cfg.pop(\"git_commit\") == HEAD and cfg == actual_cfg, f\"actual config mismatch: {out}\")\n  File \"/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/common.py\", line 47, in need\n    raise RuntimeError(detail)\nRuntimeError: actual config mismatch: /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/smoke/D\n",
+  "completed_unix": 1795894045.3982377
+}

@@ -1,0 +1,23 @@
+2026-11-28T18:53:23Z
+x99agent
+timeout is /usr/bin/timeout
+timeout is /bin/timeout
+timeout (uutils coreutils) 0.10.0
+/usr/lib/cargo/bin/coreutils/timeout
++-- Desired=Unknown/Install/Remove/Purge/Hold
+|+- Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+||+ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||| Name                  Version                     Architecture Description
++++-=====================-===========================-============-==========================================
+ii  coreutils             9.5-1ubuntu2+0.0.0~ubuntu25 all          coreutils meta package
+un  coreutils-from-gnu    <none>                      <none>       (no description available)
+ii  coreutils-from-uutils 0.0.0~ubuntu25              all          coreutils from the uutils project
+ii  rust-coreutils        0.10.0-1ubuntu2~26.04.1     amd64        Universal coreutils utils, written in Rust
+    PID    PPID    PGID     SID STAT COMMAND
+index, uuid, name, memory.used [MiB], utilization.gpu [%]
+0, GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9, NVIDIA GeForce GTX 1080 Ti, 13 MiB, 0 %
+1, GPU-b511889f-19f3-d5de-fdad-d3ef1f776278, NVIDIA GeForce GTX 1080 Ti, 3 MiB, 0 %
+gpu_uuid, pid
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   98G   41G   52G  45% /
+/dev/sdb                           3.6T  179G  3.3T   6% /data

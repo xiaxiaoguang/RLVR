@@ -1,0 +1,3 @@
+[lab] job 20261128-190817-idea-20261128-01-de-9ff904a5de23 started 2026-11-28 20:01:34: bash /home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/job.sh
+{'status': 'passed', 'cuda_used_by_check': False, 'length_quota': {7: 104, 10: 92, 6: 102, 9: 104, 8: 98}, 'dry_only': False, 'smoke_gpu_seconds': {'D': 215, 'E': 280}, 'shared_remaining_gpu_seconds': 269505, 'simultaneous_cuda_samples': 101, 'formal_fits_cap': True}
+formal failed: {'D': 'GPU-ba89d087-bd51-f37d-d436-7b650fcb1cf9', 'E': 'GPU-b511889f-19f3-d5de-fdad-d3ef1f776278'}; charged {'D': 95212, 'E': 95212}; remaining 79081 GPU seconds; failures ['RuntimeError: interrupted by SIGTERM', 'RuntimeError: interrupted by SIGTERM']

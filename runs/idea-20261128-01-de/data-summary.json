@@ -1,0 +1,309 @@
+{
+  "dataset_seed": 0,
+  "rl_seed": 0,
+  "task_fingerprint": "195a655b63e47644f32bc96ad52ecb3cb163cb841f14ce923a27ba79c66a4ca4",
+  "length_reference": "E",
+  "length_quotas": {
+    "6": 102,
+    "7": 104,
+    "8": 98,
+    "9": 104,
+    "10": 92
+  },
+  "arms": {
+    "D": {
+      "dataset": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/datasets/matched_p_shallow.jsonl",
+      "dataset_id": {
+        "bytes": 516859,
+        "sha256": "256dbd64e3520c311323a5d813b08c77c48ac37603867705b1a0455644ee7b87"
+      },
+      "spec": {
+        "name": "matched_p_shallow",
+        "model_id": "pt-tree-mix-cf0.0035-s0",
+        "n": 500,
+        "seed": 0,
+        "pool_origin": [
+          "pilot"
+        ],
+        "p_label": "relabel",
+        "cells": [
+          {
+            "depth": 2,
+            "group": "L",
+            "frac": 1.0,
+            "p_range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "match_covariates": [
+          "str_len"
+        ],
+        "sampler": "static"
+      },
+      "exclusions": {
+        "candidates": 10000,
+        "skippable": 928,
+        "skippable_share": 0.0928,
+        "missing_relabel_among_non_skippable": 6979,
+        "outside_range_among_non_skippable": 1179,
+        "excluded_total": 9086,
+        "excluded_share": 0.9086,
+        "eligible": 914,
+        "eligible_by_length": {
+          "6": 176,
+          "7": 169,
+          "8": 175,
+          "9": 181,
+          "10": 213
+        }
+      },
+      "composition": {
+        "n": 500,
+        "by_depth": {
+          "2": 500
+        },
+        "by_group": {
+          "L": 500
+        },
+        "by_str_len": {
+          "6": 102,
+          "7": 104,
+          "8": 98,
+          "9": 104,
+          "10": 92
+        },
+        "unique_combos": 434,
+        "by_p_bin": {
+          "0.4-0.6": 345,
+          "0.6-0.8": 82,
+          "0.2-0.4": 73
+        },
+        "mean_p": 0.5061875,
+        "by_p_bin_relabel": {
+          "0.4-0.6": 500
+        },
+        "mean_p_relabel": 0.5033125
+      },
+      "p_hat_relabel": {
+        "min": 0.40625,
+        "p05": 0.40625,
+        "median": 0.515625,
+        "p95": 0.59375,
+        "max": 0.59375,
+        "mean": 0.5033125,
+        "std_population": 0.05834437767471687
+      },
+      "relabel_frequencies": {
+        "0.40625": 28,
+        "0.421875": 42,
+        "0.4375": 41,
+        "0.453125": 42,
+        "0.46875": 36,
+        "0.484375": 26,
+        "0.5": 34,
+        "0.515625": 44,
+        "0.53125": 37,
+        "0.546875": 41,
+        "0.5625": 50,
+        "0.578125": 43,
+        "0.59375": 36
+      },
+      "covariates": {
+        "n_ops": {
+          "min": 2.0,
+          "p05": 2.0,
+          "median": 3.0,
+          "p95": 4.0,
+          "max": 4.0,
+          "mean": 3.248,
+          "std_population": 0.739253677704751
+        },
+        "n_binary": {
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 1.0,
+          "p95": 2.0,
+          "max": 3.0,
+          "mean": 1.014,
+          "std_population": 0.8208556511348387
+        },
+        "n_ternary": {
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 1.0,
+          "p95": 3.0,
+          "max": 4.0,
+          "mean": 1.504,
+          "std_population": 0.9391400321570793
+        },
+        "max_live_values": {
+          "min": 1.0,
+          "p05": 2.0,
+          "median": 4.0,
+          "p95": 5.0,
+          "max": 5.0,
+          "mean": 3.686,
+          "std_population": 0.9441419384817096
+        },
+        "prompt_tokens_with_bos": {
+          "min": 21.0,
+          "p05": 33.95,
+          "median": 64.0,
+          "p95": 96.0,
+          "max": 123.0,
+          "mean": 65.316,
+          "std_population": 19.16601533965785
+        }
+      }
+    },
+    "E": {
+      "dataset": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/datasets/matched_p_deep.jsonl",
+      "dataset_id": {
+        "bytes": 604023,
+        "sha256": "71849e6609f764049b6ad337b8831dd233fa0bb7cae9d0245dfe0f487bffce2b"
+      },
+      "spec": {
+        "name": "matched_p_deep",
+        "model_id": "pt-tree-mix-cf0.0035-s0",
+        "n": 500,
+        "seed": 0,
+        "pool_origin": [
+          "pilot"
+        ],
+        "p_label": "relabel",
+        "cells": [
+          {
+            "depth": 4,
+            "group": "H",
+            "frac": 1.0,
+            "p_range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "match_covariates": [
+          "str_len"
+        ],
+        "sampler": "static"
+      },
+      "exclusions": {
+        "candidates": 15000,
+        "skippable": 3060,
+        "skippable_share": 0.204,
+        "missing_relabel_among_non_skippable": 10544,
+        "outside_range_among_non_skippable": 770,
+        "excluded_total": 14374,
+        "excluded_share": 0.9582666666666667,
+        "eligible": 626,
+        "eligible_by_length": {
+          "6": 128,
+          "7": 130,
+          "8": 123,
+          "9": 130,
+          "10": 115
+        }
+      },
+      "composition": {
+        "n": 500,
+        "by_depth": {
+          "4": 500
+        },
+        "by_group": {
+          "H": 500
+        },
+        "by_str_len": {
+          "6": 102,
+          "7": 104,
+          "8": 98,
+          "9": 104,
+          "10": 92
+        },
+        "unique_combos": 497,
+        "by_p_bin": {
+          "0.4-0.6": 358,
+          "0.2-0.4": 77,
+          "0.6-0.8": 65
+        },
+        "mean_p": 0.495375,
+        "by_p_bin_relabel": {
+          "0.4-0.6": 500
+        },
+        "mean_p_relabel": 0.49984375
+      },
+      "p_hat_relabel": {
+        "min": 0.40625,
+        "p05": 0.40625,
+        "median": 0.5,
+        "p95": 0.59375,
+        "max": 0.59375,
+        "mean": 0.49984375,
+        "std_population": 0.05735439274534689
+      },
+      "relabel_frequencies": {
+        "0.40625": 35,
+        "0.421875": 36,
+        "0.4375": 32,
+        "0.453125": 44,
+        "0.46875": 49,
+        "0.484375": 43,
+        "0.5": 43,
+        "0.515625": 25,
+        "0.53125": 44,
+        "0.546875": 38,
+        "0.5625": 34,
+        "0.578125": 39,
+        "0.59375": 38
+      },
+      "covariates": {
+        "n_ops": {
+          "min": 4.0,
+          "p05": 4.0,
+          "median": 4.0,
+          "p95": 5.0,
+          "max": 6.0,
+          "mean": 4.312,
+          "std_population": 0.484413046892835
+        },
+        "n_binary": {
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 1.0,
+          "p95": 3.0,
+          "max": 5.0,
+          "mean": 1.398,
+          "std_population": 0.9672621154578525
+        },
+        "n_ternary": {
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 2.0,
+          "p95": 3.0,
+          "max": 4.0,
+          "mean": 1.974,
+          "std_population": 0.9763831215255617
+        },
+        "max_live_values": {
+          "min": 1.0,
+          "p05": 3.0,
+          "median": 4.0,
+          "p95": 7.0,
+          "max": 8.0,
+          "mean": 4.502,
+          "std_population": 1.313771669659534
+        },
+        "prompt_tokens_with_bos": {
+          "min": 32.0,
+          "p05": 56.0,
+          "median": 80.0,
+          "p95": 109.0,
+          "max": 129.0,
+          "mean": 82.29,
+          "std_population": 16.736842593512076
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+cutoff leader pid=1353931 pgid=1353931 duration_s=869.926 kill_after_s=5.000 mono=433442.584490
+rl-pt-tree-mix-cf0.0035-s0-matched_p_deep-G8-s0-de-e-smoke: base pt-tree-mix-cf0.0035-s0, dataset matched_p_deep.jsonl (500 problems, sampler static, p init none), B 64 x G 8 x 2 steps = 1024 rollouts
+[probe greedy] 2/2 prompts x 1, 2.7 prompts/s, 115 tok/s, 1s, eta 0s
+[eval step 0] probe 1.000 (steps 1.000) (1s, 0.7 GB)
+step 1/2 reward 0.521 signal 0.97 entropy 0.0206 gn 0.05 len 154 113.6+16.7s/step eta 2m
+step 2/2 reward 0.502 signal 0.98 entropy 0.0193 gn 0.05 len 156 115.4+13.0s/step eta 0m
+[probe greedy] 2/2 prompts x 1, 3.9 prompts/s, 167 tok/s, 1s, eta 0s
+[eval step 2] probe 1.000 (steps 1.000) (1s, 1.3 GB)
+rl-pt-tree-mix-cf0.0035-s0-matched_p_deep-G8-s0-de-e-smoke: done in 4.4 min; probe 1.000->1.000

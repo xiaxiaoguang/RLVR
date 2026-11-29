@@ -1,0 +1,8 @@
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   98G   41G   52G  45% /
+/dev/sdb                           3.6T  179G  3.3T   6% /data
+1.1M	/data/users/lab_admin/migration/RLVR/runs/idea-20261128-01-de
+1.1M	/data/users/lab_admin/migration/RLVR/runs/idea-20261128-01-de/datasets
+16K	/data/users/lab_admin/migration/RLVR/runs/idea-20261128-01-de/tiny-data
+lrwxrwxrwx 1 lab_admin lab_admin 70 Nov 28 18:38 runs/idea-20261128-01-de/datasets -> /data/users/lab_admin/migration/RLVR/runs/idea-20261128-01-de/datasets
+lrwxrwxrwx 1 lab_admin lab_admin 71 Nov 28 18:38 runs/idea-20261128-01-de/tiny-data -> /data/users/lab_admin/migration/RLVR/runs/idea-20261128-01-de/tiny-data
