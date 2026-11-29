@@ -1,0 +1,8 @@
+created private repo EMLight2/rlvr-idea-20261128-01-de
+0 rows already remote, 96 to upload (4892979095 bytes)
+batch 1: 40 files, 1415800674 bytes in 16s (88.3 MB/s); first base/pt-tree-mix-cf0.0035-s0/calib/calib_labels.parquet
+batch 2: 26 files, 1730528059 bytes in 65s (26.6 MB/s); first formal/D/ckpt/step-200/run_config.yaml
+batch 3: 25 files, 1700677040 bytes in 20s (85.7 MB/s); first formal/E/ckpt/step-100/run_config.yaml
+batch 4: 5 files, 45973322 bytes in 3s (16.0 MB/s); first formal/E/ckpt/step-50/run_config.yaml
+uploaded MANIFEST.tsv and README.md
+exit=0

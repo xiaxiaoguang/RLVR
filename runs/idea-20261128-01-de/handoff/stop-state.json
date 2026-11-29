@@ -1,0 +1,326 @@
+{
+ "arms": {
+  "D": {
+   "metrics_steps": [
+    1,
+    375
+   ],
+   "metrics_contiguous": true,
+   "sampled_steps": 375,
+   "sampled_match_expected_prefix": true,
+   "optimizer_steps": 375,
+   "last_trained_step": 375,
+   "last_metrics": {
+    "step": 375,
+    "mean_reward": 0.998046875,
+    "entropy": 0.0002508832513399284,
+    "signal_frac": 0.015625,
+    "lr": 1e-05
+   },
+   "rollouts": {
+    "rows": 24000,
+    "steps": [
+     1,
+     375
+    ],
+    "all_steps_64_rows": true
+   },
+   "eval_steps": {
+    "0": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "25": [
+     "probe"
+    ],
+    "50": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "75": [
+     "probe"
+    ],
+    "100": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "125": [
+     "probe"
+    ],
+    "150": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "175": [
+     "probe"
+    ],
+    "200": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "225": [
+     "probe"
+    ],
+    "250": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "275": [
+     "probe"
+    ],
+    "300": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "325": [
+     "probe"
+    ],
+    "350": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ]
+   },
+   "eval_incomplete": [],
+   "last_complete_eval": {
+    "E1": 350,
+    "E2": 350,
+    "E3": 350,
+    "E4": 350,
+    "probe": 350
+   },
+   "checkpoints": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350
+   ],
+   "checkpoints_complete": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350
+   ],
+   "last_checkpoint": 350,
+   "last_checkpoint_weights_bytes": 340128712,
+   "log": {
+    "last_train_line": "step 375/500 reward 0.998 signal 0.02 entropy 0.0003 gn 0.01 len 126 93.1+10.7s/step eta 491m",
+    "last_eval_line": "[eval step 350] E1 1.000 (steps 1.000) E2 0.353 (steps 0.592) E3 0.002 (steps 0.136) E4 0.296 (steps 0.541) probe 0.282 (steps 0.460) (6346s, 1.4 GB)",
+    "probe_in_progress_at_stop": "[probe greedy] 416/575 prompts x 1, 0.8 prompts/s, 160 tok/s, 521s, eta 199s"
+   },
+   "records_after_last_checkpoint": {
+    "train_steps": [
+     351,
+     375
+    ],
+    "sampled_steps": [
+     351,
+     375
+    ],
+    "eval_steps": []
+   }
+  },
+  "E": {
+   "metrics_steps": [
+    1,
+    327
+   ],
+   "metrics_contiguous": true,
+   "sampled_steps": 328,
+   "sampled_match_expected_prefix": true,
+   "optimizer_steps": 327,
+   "last_trained_step": 327,
+   "last_metrics": {
+    "step": 327,
+    "mean_reward": 0.99609375,
+    "entropy": 0.00029743846400265284,
+    "signal_frac": 0.03125,
+    "lr": 1e-05
+   },
+   "rollouts": {
+    "rows": 20928,
+    "steps": [
+     1,
+     327
+    ],
+    "all_steps_64_rows": true
+   },
+   "eval_steps": {
+    "0": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "25": [
+     "probe"
+    ],
+    "50": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "75": [
+     "probe"
+    ],
+    "100": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "125": [
+     "probe"
+    ],
+    "150": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "175": [
+     "probe"
+    ],
+    "200": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "225": [
+     "probe"
+    ],
+    "250": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "275": [
+     "probe"
+    ],
+    "300": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "probe"
+    ],
+    "325": [
+     "probe"
+    ]
+   },
+   "eval_incomplete": [],
+   "last_complete_eval": {
+    "E1": 300,
+    "E2": 300,
+    "E3": 300,
+    "E4": 300,
+    "probe": 325
+   },
+   "checkpoints": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "checkpoints_complete": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "last_checkpoint": 300,
+   "last_checkpoint_weights_bytes": 340128712,
+   "log": {
+    "last_train_line": "step 327/500 reward 0.996 signal 0.03 entropy 0.0003 gn 0.01 len 162 121.5+13.5s/step eta 781m",
+    "last_eval_line": "[eval step 325] probe 0.289 (steps 0.461) (862s, 1.4 GB)",
+    "probe_in_progress_at_stop": null
+   },
+   "records_after_last_checkpoint": {
+    "train_steps": [
+     301,
+     327
+    ],
+    "sampled_steps": [
+     301,
+     328
+    ],
+    "eval_steps": [
+     325
+    ]
+   }
+  }
+ },
+ "ledger": {
+  "cap_seconds": 270000,
+  "charged_gpu_seconds": 190919,
+  "remaining_gpu_seconds": 79081,
+  "smoke_charged": {
+   "D": 215,
+   "E": 280
+  },
+  "formal_state": "failed",
+  "formal_budget": {
+   "D": 127339,
+   "E": 142166
+  },
+  "formal_charged": {
+   "D": 95212,
+   "E": 95212
+  },
+  "formal_failures": [
+   "RuntimeError: interrupted by SIGTERM",
+   "RuntimeError: interrupted by SIGTERM"
+  ],
+  "formal_returncodes": {
+   "D": 143,
+   "E": 143
+  }
+ },
+ "forecast_at_launch": {
+  "required_formal_gpu_seconds": 266418,
+  "remaining_after_smokes_seconds": 269505,
+  "margin_seconds": 3087
+ }
+}

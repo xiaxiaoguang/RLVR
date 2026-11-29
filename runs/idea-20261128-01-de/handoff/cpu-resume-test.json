@@ -1,0 +1,231 @@
+{
+  "purpose": "CPU check of scripts/grpo.py --resume-from (exact and warm restart)",
+  "config_source": "/home/lab_admin/workspace/RLVR/runs/idea-20261128-01-de/configs/formal-D.yaml",
+  "out": "/data/users/lab_admin/migration/RLVR/handoff-e2e/cpu-test-local",
+  "threads": "6",
+  "torch_seed_warm_restart": 2,
+  "seconds": {
+    "A": 48.59444631705992,
+    "B": 27.07811968808528,
+    "C": 26.405352019006386,
+    "total": 104.47192114405334
+  },
+  "signal_frac_A": [
+    0.5,
+    1.0,
+    1.0,
+    0.5
+  ],
+  "steps": {
+    "A": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "B": [
+      3,
+      4
+    ],
+    "C": [
+      3,
+      4
+    ]
+  },
+  "lr": {
+    "A": [
+      1.0000000000000002e-06,
+      2.0000000000000003e-06,
+      3e-06,
+      4.000000000000001e-06
+    ],
+    "B": [
+      3e-06,
+      4.000000000000001e-06
+    ],
+    "C": [
+      3e-06,
+      4.000000000000001e-06
+    ]
+  },
+  "eval_steps": {
+    "A": [
+      0,
+      2,
+      4
+    ],
+    "B": [
+      4
+    ],
+    "C": [
+      4
+    ]
+  },
+  "prompts_steps_3_4_equal": {
+    "B": true,
+    "C": true
+  },
+  "weights_step4_sha256": {
+    "A": "f4d65cf4be978fc9632bc6dbe7b9cd9a99c331bbf05c9c5045bbd21114bbf5af",
+    "B": "f4d65cf4be978fc9632bc6dbe7b9cd9a99c331bbf05c9c5045bbd21114bbf5af",
+    "C": "2a4aace2fc528071014ee832ff285b473e545b303c05c1b0d40387fc69d6ae32"
+  },
+  "resumed_from": {
+    "B": {
+      "from": "/data/users/lab_admin/migration/RLVR/handoff-e2e/cpu-test-local/A/rl-pt-tree-mix-cf0.0035-s0-matched_p_shallow-G4-s0-cpu-resume-test/ckpt/step-2",
+      "step": 2,
+      "trainer_state": true,
+      "weights_sha256": "9c2a6faf025c9f1501af07f16178177fdf1bda2dce73a8bc9780cdec345cafbd",
+      "restored": [
+        "weights",
+        "optimizer",
+        "scheduler",
+        "sampler_rng_queue",
+        "sampler_online_p",
+        "torch_cpu_rng"
+      ],
+      "not_restored": [],
+      "lr_next_step": 3e-06
+    },
+    "C": {
+      "from": "/data/users/lab_admin/migration/RLVR/handoff-e2e/cpu-test-local/C-src/ckpt/step-2",
+      "step": 2,
+      "trainer_state": false,
+      "weights_sha256": "9c2a6faf025c9f1501af07f16178177fdf1bda2dce73a8bc9780cdec345cafbd",
+      "restored": [
+        "weights",
+        "scheduler (stepped N times)",
+        "sampler order (fast-forwarded N draws)",
+        "sampler online p / seen (replayed from rollouts)"
+      ],
+      "not_restored": [
+        "AdamW moments and step counts (fresh optimizer)",
+        "torch CPU/CUDA RNG (reseeded with resume_seed)"
+      ],
+      "replay": {
+        "rollouts": "/data/users/lab_admin/migration/RLVR/handoff-e2e/cpu-test-local/A/rl-pt-tree-mix-cf0.0035-s0-matched_p_shallow-G4-s0-cpu-resume-test/rollouts.jsonl",
+        "steps_replayed": 2,
+        "max_abs_p_online_diff": 0.0
+      },
+      "resume_seed": 2,
+      "lr_next_step": 3e-06
+    }
+  },
+  "metrics_vs_A": {
+    "B": {
+      "3": {
+        "same": [
+          "entropy",
+          "grad_norm",
+          "loss",
+          "lr",
+          "mean_len",
+          "mean_p_online",
+          "mean_reward",
+          "n_eligible",
+          "n_fill",
+          "n_micro",
+          "n_seen",
+          "n_tokens",
+          "n_unique",
+          "reward_d2",
+          "rollouts",
+          "signal_d2",
+          "signal_frac",
+          "step",
+          "trunc_frac"
+        ],
+        "different": []
+      },
+      "4": {
+        "same": [
+          "entropy",
+          "grad_norm",
+          "kl_to_base",
+          "loss",
+          "lr",
+          "mean_len",
+          "mean_p_online",
+          "mean_reward",
+          "n_eligible",
+          "n_fill",
+          "n_micro",
+          "n_seen",
+          "n_tokens",
+          "n_unique",
+          "reward_d2",
+          "rollouts",
+          "signal_d2",
+          "signal_frac",
+          "step",
+          "trunc_frac"
+        ],
+        "different": []
+      }
+    },
+    "C": {
+      "3": {
+        "same": [
+          "lr",
+          "mean_len",
+          "n_eligible",
+          "n_fill",
+          "n_micro",
+          "n_seen",
+          "n_tokens",
+          "n_unique",
+          "rollouts",
+          "signal_d2",
+          "signal_frac",
+          "step",
+          "trunc_frac"
+        ],
+        "different": [
+          "entropy",
+          "grad_norm",
+          "loss",
+          "mean_p_online",
+          "mean_reward",
+          "reward_d2"
+        ]
+      },
+      "4": {
+        "same": [
+          "lr",
+          "mean_len",
+          "n_eligible",
+          "n_fill",
+          "n_micro",
+          "n_seen",
+          "n_tokens",
+          "n_unique",
+          "rollouts",
+          "signal_d2",
+          "signal_frac",
+          "step",
+          "trunc_frac"
+        ],
+        "different": [
+          "entropy",
+          "grad_norm",
+          "kl_to_base",
+          "loss",
+          "mean_p_online",
+          "mean_reward",
+          "reward_d2"
+        ]
+      }
+    }
+  },
+  "probe_step4_equal_A": {
+    "B": true,
+    "C": true
+  },
+  "checks": {
+    "schedule_prompts_lr_eval_steps_match_A": true,
+    "exact_resume_identical_to_A": true,
+    "warm_restart_sampler_stats_match_A": true,
+    "warm_restart_weights_differ_from_A": true
+  },
+  "status": "passed"
+}

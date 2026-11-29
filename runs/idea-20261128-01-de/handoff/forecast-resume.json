@@ -1,0 +1,58 @@
+{
+ "arms": {
+  "D": {
+   "resume_step": 350,
+   "train_steps": 150,
+   "train_seconds_per_step_last50": 102.13968313887716,
+   "train_seconds_per_step_slowest_25_window": 103.57998943747953,
+   "full_eval_steps": [
+    400,
+    450,
+    500
+   ],
+   "probe_only_eval_steps": [
+    375,
+    425,
+    475
+   ],
+   "full_eval_seconds_last3_mean": 6299.666666666667,
+   "probe_eval_seconds_last3_mean": 810.3333333333334,
+   "checkpoint_saves": 3,
+   "startup_seconds": 180,
+   "save_seconds_each": 30,
+   "shutdown_seconds": 30,
+   "projected_seconds": 36951,
+   "slow_case_seconds": 37410
+  },
+  "E": {
+   "resume_step": 300,
+   "train_steps": 200,
+   "train_seconds_per_step_last50": 132.40121868914343,
+   "train_seconds_per_step_slowest_25_window": 134.11118327900303,
+   "full_eval_steps": [
+    350,
+    400,
+    450,
+    500
+   ],
+   "probe_only_eval_steps": [
+    325,
+    375,
+    425,
+    475
+   ],
+   "full_eval_seconds_last3_mean": 6548.0,
+   "probe_eval_seconds_last3_mean": 849.0,
+   "checkpoint_saves": 4,
+   "startup_seconds": 180,
+   "save_seconds_each": 30,
+   "shutdown_seconds": 30,
+   "projected_seconds": 56399,
+   "slow_case_seconds": 56913
+  }
+ },
+ "total_projected_seconds": 93350,
+ "total_slow_case_seconds": 94323,
+ "original_cap_remaining_seconds": 79081,
+ "basis": "GTX 1080 Ti, fp32, original logs; another GPU type changes these numbers"
+}
