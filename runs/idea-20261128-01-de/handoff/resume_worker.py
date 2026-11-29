@@ -6,11 +6,11 @@ Started by resume.py inside cutoff.py (own process group) with CUDA_VISIBLE_DEVI
         --resume-rollouts runs/idea-20261128-01-de/formal/D/<run>/rollouts.jsonl \
         --out runs/idea-20261128-01-de/resume/D --bulk <DATA_ROOT>/runs/idea-20261128-01-de/resume/D
 
-Checks, like the original worker.py: every sampler draw (the N fast-forward draws included) equals
+Checks, like the original worker.py: every sampler draw made in this process equals
 order/expected-{arm}.jsonl; the policy is loaded from the resume checkpoint and the KL reference from
 the frozen base, both fp32 on the assigned CUDA device; the reference never changes; the final checkpoint
 reloads to the final policy. Writes sampled-pids.jsonl (steps N+1..500), optimizer.jsonl, device.json,
-paths.json and training.json into --out. New checkpoints carry trainer_state.pt (exact resume later).
+paths.json and training.json into --out. New checkpoints carry trainer_state.pt for stateful continuation.
 """
 import argparse
 import hashlib
@@ -62,9 +62,9 @@ def digest(model):
     return h.hexdigest()
 
 
-def observed_sampler(base_cls, expected, pool, start, log_path):
+def observed_sampler(base_cls, expected, pool, start, log_path, *, initial_step=0):
     """Sampler subclass that checks every draw against the frozen order and logs draws after `start`."""
-    count = {"n": 0}
+    count = {"n": initial_step}
 
     class Observed(base_cls):
         def sample(self, b):
@@ -130,7 +130,9 @@ def main():
     loads, initial = [], []
     opt_steps = {"n": 0}
     orig_load, orig_sampler, orig_adamw = grpo.load_model, grpo.ProblemSampler, torch.optim.AdamW
-    Sampler, sampled = observed_sampler(orig_sampler, expected, pool, start, out / "sampled-pids.jsonl")
+    initial_step = start if (resume_from / grpo.TRAINER_STATE).is_file() else 0
+    Sampler, sampled = observed_sampler(orig_sampler, expected, pool, start, out / "sampled-pids.jsonl",
+                                        initial_step=initial_step)
 
     def load(path, device):
         model, tok = orig_load(path, device)
@@ -169,7 +171,7 @@ def main():
     need(digest(reloaded) == policy_digest, "final checkpoint does not reload the final policy")
     write(out / "training.json", {
         "status": "passed", "arm": args.arm, "resume_from": str(resume_from), "resume_step": start, "steps": steps,
-        "sampled_steps_checked": sampled["n"], "optimizer_steps": opt_steps["n"],
+        "sampled_steps_checked": sampled["n"] - initial_step, "optimizer_steps": opt_steps["n"],
         "resume_weights_sha256": sha256(resume_from / "model.safetensors"), "base_sha256": sha256(base / "model.safetensors"),
         "final_checkpoint": str(final), "final_weights_sha256": sha256(final / "model.safetensors"),
         "final_policy_digest": policy_digest, "summary": str(run_dir / "summary.json"),

@@ -14,7 +14,8 @@ launch: refuses (exit 3, nothing started) if the forecast exceeds --cap-seconds;
   writes a NEW ledger <run>/<name>-accounting.json for this machine, and starts each arm under
   cutoff.py (hard per-arm deadline = budget - 30 s, own process group). On SIGTERM/SIGINT/SIGHUP or any
   failure both groups are drained and the ledger is settled (ceil(elapsed) per arm when cleanup is
-  verified, else the full budget). Outputs: <run>/<name>/{D,E}/ (small) and
+  verified, else the full budget). --source NAME continues from <run>/NAME/{D,E}/.../ckpt/step-N of an
+  earlier resumed attempt with trainer_state.pt. Outputs: <run>/<name>/{D,E}/ (small) and
   DATA_ROOT/runs/idea-20261128-01-de/<name>/{D,E}/ (checkpoints with trainer_state.pt, rollouts).
 """
 import argparse
@@ -32,6 +33,9 @@ import time
 HERE = Path(os.path.abspath(__file__)).parent
 RUN = HERE.parent
 ROOT = RUN.parents[1]
+sys.path.insert(0, str(RUN))
+from control import cuda_mask_cards, exclusive, gpu_snapshot
+
 ARMS = {"D": "rl-pt-tree-mix-cf0.0035-s0-matched_p_shallow-G8-s0-de-d",
         "E": "rl-pt-tree-mix-cf0.0035-s0-matched_p_deep-G8-s0-de-e"}
 STEPS, SHUTDOWN, STARTUP, SAVE = 500, 30, 180, 30
@@ -79,28 +83,18 @@ def forecast(steps: dict) -> dict:
             "basis": "GTX 1080 Ti, fp32, original logs; another GPU type changes these numbers"}
 
 
-def nvidia(fields, query):
-    raw = subprocess.check_output(["nvidia-smi", f"--query-{query}={fields}", "--format=csv,noheader,nounits"],
-                                  text=True, timeout=10)
-    return [[c.strip() for c in line.split(",")] for line in raw.splitlines() if line.strip()]
-
-
 def pick_gpus(allow_any: bool) -> dict:
-    cards = [{"index": int(i), "uuid": u, "name": n, "used_mib": int(m), "util": int(ut)}
-             for i, u, n, m, ut in nvidia("index,uuid,name,memory.used,utilization.gpu", "gpu")]
-    busy = {u for u, _ in nvidia("gpu_uuid,pid", "compute-apps")}
+    snapshot = gpu_snapshot()
+    cards = snapshot["cards"]
+    busy = {app["uuid"] for app in snapshot["apps"]}
     mask = os.environ.get("CUDA_VISIBLE_DEVICES")
-    if mask is not None:
-        tokens = [t.strip() for t in mask.split(",") if t.strip()]
-        allowed = [c for c in cards if any(c["uuid"].startswith(t) if t.startswith("GPU-") else
-                                            (t.isdecimal() and int(t) == c["index"]) for t in tokens)]
-    else:
-        allowed = cards
+    permitted = cuda_mask_cards(cards, mask, os.environ.get("CUDA_DEVICE_ORDER"))
+    allowed = sorted((c for c in cards if c["uuid"] in permitted), key=lambda c: c["index"])
     ok = [c for c in allowed if (allow_any or "1080 Ti" in c["name"]) and c["uuid"] not in busy
-          and c["used_mib"] <= 16 and c["util"] == 0]
+          and c["used_mib"] <= 16 and c["utilization_pct"] == 0]
     if len(ok) < 2:
         raise SystemExit(f"need two idle {'GPUs' if allow_any else 'GTX 1080 Ti'} inside CUDA_VISIBLE_DEVICES={mask!r}; "
-                         f"found {[(c['index'], c['name'], c['used_mib'], c['util']) for c in allowed]}")
+                         f"found {[(c['index'], c['name'], c['used_mib'], c['utilization_pct']) for c in allowed]}")
     return {"D": ok[0], "E": ok[1]}
 
 
@@ -149,8 +143,13 @@ def launch(args, steps):
     need_s = fc["total_projected_seconds"]
     if need_s > args.cap_seconds:
         print(f"NOT LAUNCHED: forecast {need_s} GPU-s > cap {args.cap_seconds}. The PI decides the budget on this "
-              f"machine; to launch, set GPU_CAP_SECONDS={need_s} (slow case {fc['total_slow_case_seconds']}).", flush=True)
+              f"machine (slow-window estimate {fc['total_slow_case_seconds']} GPU-s).", flush=True)
         return 3
+    with exclusive(RUN / "resume.lock"):
+        return run_pair(args, steps, fc)
+
+
+def run_pair(args, steps, fc):
     name, data_root, env_dir = args.name, Path(os.path.abspath(args.data_root)), Path(os.path.abspath(args.env))
     ledger_path, status_path = RUN / f"{name}-accounting.json", RUN / f"{name}-status.json"
     outs = {arm: RUN / name / arm for arm in ARMS}
@@ -159,17 +158,20 @@ def launch(args, steps):
         if p.exists() or p.is_symlink():
             raise SystemExit(f"refusing to overwrite {p}; use a new --name for another attempt")
     for arm, s in steps.items():
-        ck = RUN / "formal" / arm / ARMS[arm] / "ckpt" / f"step-{s}"
+        ck = RUN / args.source / arm / ARMS[arm] / "ckpt" / f"step-{s}"
         if not (ck / "model.safetensors").is_file():
             raise SystemExit(f"missing resume checkpoint {ck} (run bootstrap.sh --only place)")
+        if args.source != "formal" and not (ck / "trainer_state.pt").is_file():
+            raise SystemExit(f"{ck} has no trainer_state.pt; select a complete checkpoint")
     gpus = pick_gpus(args.allow_any_gpu)
-    spare = args.cap_seconds - need_s
+    spare = args.cap_seconds - fc["total_projected_seconds"]
     budget = {"D": fc["arms"]["D"]["projected_seconds"] + spare // 2,
               "E": fc["arms"]["E"]["projected_seconds"] + spare - spare // 2}
     ledger = {"machine": socket.gethostname(), "name": name, "cap_seconds": args.cap_seconds,
               "note": "new ledger for this machine; the original machine's ledger is runs/idea-20261128-01-de/accounting.json",
               "forecast": fc, "budget_seconds": budget, "charged_seconds": dict(budget), "state": "reserved",
-              "reserved_unix": time.time(), "arms": {a: {"gpu": gpus[a], "resume_step": steps[a]} for a in ARMS}}
+              "reserved_unix": time.time(), "source": args.source,
+              "arms": {a: {"gpu": gpus[a], "resume_step": steps[a]} for a in ARMS}}
     write_json(ledger_path, ledger)
     stopping = []
     prev = {s: signal.signal(s, lambda sig, frame: stopping.append(signal.Signals(sig).name))
@@ -177,7 +179,7 @@ def launch(args, steps):
     procs, t0, failures = {}, time.monotonic(), []
     try:
         for arm in ARMS:
-            ck = RUN / "formal" / arm / ARMS[arm] / "ckpt" / f"step-{steps[arm]}"
+            ck = RUN / args.source / arm / ARMS[arm] / "ckpt" / f"step-{steps[arm]}"
             cmd = ["uv", "run", "--project", str(env_dir), "--frozen", "--offline", "--no-sync", "python",
                    str(HERE / "resume_worker.py"), arm, gpus[arm]["uuid"],
                    "--config", str(HERE / "rendered" / f"resume-{arm}.yaml"), "--resume-from", str(ck),
@@ -238,6 +240,12 @@ def launch(args, steps):
     return 0 if not failures else 1
 
 
+def run_name(value):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value):
+        raise argparse.ArgumentTypeError("run name must be a single path component of letters, digits, dots, _ or -")
+    return value
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["forecast", "launch"])
@@ -246,7 +254,10 @@ def main():
     ap.add_argument("--cap-seconds", type=int, default=None)
     ap.add_argument("--data-root", default=None)
     ap.add_argument("--env", default=None)
-    ap.add_argument("--name", default="resume")
+    ap.add_argument("--name", type=run_name, default="resume")
+    ap.add_argument("--source", type=run_name, default="formal",
+                    help="run whose checkpoints/rollouts to continue: formal (original) or an earlier --name "
+                         "(requires trainer_state.pt)")
     ap.add_argument("--allow-any-gpu", action="store_true")
     args = ap.parse_args()
     steps = {"D": args.d_step, "E": args.e_step}

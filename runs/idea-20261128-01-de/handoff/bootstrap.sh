@@ -2,7 +2,7 @@
 # One-click setup on a new machine for the RLVR IDEA-20261128-01 D/E handoff.
 #
 # Stages (in order): clone -> download -> env -> place -> verify -> resume
-#   bash bootstrap.sh                      # all stages (resume launches two GPU arms, ~16 h wall clock)
+#   bash bootstrap.sh                      # all stages (resume requires a sufficient GPU budget)
 #   bash bootstrap.sh --until verify       # everything that needs no GPU
 #   bash bootstrap.sh --only resume        # one stage (run this one under tmux/nohup/your scheduler)
 #   bash bootstrap.sh --from place --until verify
@@ -15,6 +15,7 @@
 #   UV_CACHE_DIR     uv cache                                   [default: ENV_ROOT/uv-cache]
 #   UV_PYTHON_INSTALL_DIR uv-managed Pythons                    [default: ENV_ROOT/uv-python]
 #   HF_REPO          private HF model repo                      [default: EMLight2/rlvr-idea-20261128-01-de]
+#   HF_REVISION      HF revision to download                   [default: a1a063031c55669d9b00bc3f3b550479866a3905]
 #   REPO_URL         git remote                                 [default: git@github.com:xiaxiaoguang/RLVR.git]
 #   BRANCH           git branch                                 [default: handoff/idea-20261128-01-de]
 #   D_RESUME_STEP    D checkpoint to resume from                [default: 350]
@@ -22,6 +23,8 @@
 #   GPU_CAP_SECONDS  GPU-second cap for the resumed pair        [default: 79081 = what the original
 #                    270,000 cap had left]. resume refuses to start if its forecast exceeds this.
 #   RESUME_NAME      output name for the resumed run            [default: resume]
+#   RESUME_SOURCE    checkpoints to continue from: formal, or the RESUME_NAME of an earlier interrupted
+#                    resume (loads trainer_state.pt)            [default: formal]
 #   ALLOW_ANY_GPU=1  allow GPUs other than GTX 1080 Ti (a protocol deviation; recorded in device.json)
 #   CUDA_VISIBLE_DEVICES is respected (never widened); leave it unset to let resume pick two idle cards.
 # Hugging Face login: an existing `hf auth login` (default token file) or HF_TOKEN. Never printed.
@@ -39,10 +42,11 @@ while [[ $# -gt 0 ]]; do
     --only=*) only=${1#*=}; shift ;; --from=*) from=${1#*=}; shift ;; --until=*) until=${1#*=}; shift ;;
     --rlvr-root=*) RLVR_ROOT=${1#*=}; shift ;; --data-root=*) DATA_ROOT=${1#*=}; shift ;;
     --env-root=*) ENV_ROOT=${1#*=}; shift ;; --hf-repo=*) HF_REPO=${1#*=}; shift ;;
+    --hf-revision=*) HF_REVISION=${1#*=}; shift ;;
     --branch=*) BRANCH=${1#*=}; shift ;; --repo-url=*) REPO_URL=${1#*=}; shift ;;
     --d-resume-step=*) D_RESUME_STEP=${1#*=}; shift ;; --e-resume-step=*) E_RESUME_STEP=${1#*=}; shift ;;
     --gpu-cap-seconds=*) GPU_CAP_SECONDS=${1#*=}; shift ;;
-    -h|--help) sed -n '2,32p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,35p' "$0"; exit 0 ;;
     *) echo "unknown argument $1 (see --help)" >&2; exit 2 ;;
   esac
 done
@@ -58,6 +62,7 @@ ENV_ROOT=$(abspath "${ENV_ROOT:-$PWD/envs}")
 ENV_NAME=RLVR-rl1080
 ENV_DIR=$ENV_ROOT/$ENV_NAME
 HF_REPO=${HF_REPO:-EMLight2/rlvr-idea-20261128-01-de}
+HF_REVISION=${HF_REVISION:-a1a063031c55669d9b00bc3f3b550479866a3905}
 REPO_URL=${REPO_URL:-git@github.com:xiaxiaoguang/RLVR.git}
 BRANCH=${BRANCH:-handoff/idea-20261128-01-de}
 D_RESUME_STEP=${D_RESUME_STEP:-350}
@@ -110,11 +115,11 @@ hf_cli() {
 stage_download() {
   local dst=$DATA_ROOT/hf manifest; manifest=$(H)/MANIFEST.tsv
   mkdir -p "$dst"
-  (unset HF_HUB_OFFLINE; hf_cli download "$HF_REPO" --repo-type model --local-dir "$dst")
+  (unset HF_HUB_OFFLINE; hf_cli download "$HF_REPO" --repo-type model --revision "$HF_REVISION" --local-dir "$dst")
   cmp "$manifest" "$dst/MANIFEST.tsv" || { echo "HF MANIFEST.tsv differs from the branch copy" >&2; exit 1; }
   awk -F'\t' 'NR>1 {print $3 "  " $1}' "$manifest" > "$DATA_ROOT/bootstrap-logs/sha256.list"
   (cd "$dst" && sha256sum -c --quiet "$DATA_ROOT/bootstrap-logs/sha256.list")
-  log "downloaded and checked $(($(wc -l < "$manifest") - 1)) files ($(awk -F'\t' 'NR>1{s+=$2} END{print s}' "$manifest") bytes) into $dst"
+  log "downloaded $HF_REPO@$HF_REVISION and checked $(($(wc -l < "$manifest") - 1)) files ($(awk -F'\t' 'NR>1{s+=$2} END{print s}' "$manifest") bytes) into $dst"
 }
 
 stage_env() {
@@ -131,10 +136,11 @@ stage_env() {
   uv --version
   uv sync --frozen --project "$ENV_DIR"
   mkdir -p "$(H)/verify"
-  envpy -c "import json, platform, subprocess, torch, transformers
-print(json.dumps({'env': '$ENV_DIR', 'uv': subprocess.check_output(['uv', '--version'], text=True).strip(),
+  CUDA_VISIBLE_DEVICES="" envpy -c "import json, platform, subprocess, sys, torch, transformers
+print(json.dumps({'env': sys.argv[1], 'uv': subprocess.check_output(['uv', '--version'], text=True).strip(),
   'python': platform.python_version(), 'torch': torch.__version__, 'cuda_runtime': torch.version.cuda,
-  'transformers': transformers.__version__, 'uv_lock_sha256': '$LOCK_SHA256'}, indent=2))" | tee "$(H)/verify/env.json"
+  'transformers': transformers.__version__, 'uv_lock_sha256': sys.argv[2]}, indent=2))" \
+    "$ENV_DIR" "$LOCK_SHA256" | tee "$(H)/verify/env.json"
 }
 
 stage_place() { envpy "$(H)/place.py" --rlvr-root "$RLVR_ROOT" --hf-dir "$DATA_ROOT/hf" ${RELINK:+--relink}; }
@@ -145,10 +151,13 @@ stage_verify() {
 }
 
 stage_resume() {
-  envpy "$(H)/resume.py" forecast --d-step "$D_RESUME_STEP" --e-step "$E_RESUME_STEP" > "$DATA_ROOT/bootstrap-logs/forecast.json"
-  log "forecast: $(envpy -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['total_projected_seconds'], 'GPU-s (D', d['arms']['D']['projected_seconds'], ', E', d['arms']['E']['projected_seconds'], ')')" "$DATA_ROOT/bootstrap-logs/forecast.json"); cap $GPU_CAP_SECONDS"
+  local flags=()
+  if [[ "${ALLOW_ANY_GPU:-0}" == 1 ]]; then flags+=(--allow-any-gpu); fi
+  CUDA_VISIBLE_DEVICES="" envpy "$(H)/resume.py" forecast --d-step "$D_RESUME_STEP" --e-step "$E_RESUME_STEP" \
+    > "$DATA_ROOT/bootstrap-logs/forecast.json"
   envpy "$(H)/resume.py" launch --d-step "$D_RESUME_STEP" --e-step "$E_RESUME_STEP" --cap-seconds "$GPU_CAP_SECONDS" \
-    --data-root "$DATA_ROOT" --env "$ENV_DIR" --name "$RESUME_NAME" ${ALLOW_ANY_GPU:+--allow-any-gpu}
+    --data-root "$DATA_ROOT" --env "$ENV_DIR" --name "$RESUME_NAME" --source "${RESUME_SOURCE:-formal}" \
+    "${flags[@]}"
 }
 
 current=""

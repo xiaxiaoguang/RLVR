@@ -52,7 +52,7 @@ def main():
     report["hf"] = {"repo": args.repo, "private": info.private, "sha": info.sha}
     ok &= info.private is True
     remote = {}
-    for item in api.list_repo_tree(args.repo, recursive=True, expand=True):
+    for item in api.list_repo_tree(args.repo, revision=info.sha, recursive=True, expand=True):
         if hasattr(item, "blob_id"):
             lfs = getattr(item, "lfs", None)
             remote[item.path] = {"size": item.size, "sha256": lfs.sha256 if lfs else None}

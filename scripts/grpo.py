@@ -31,12 +31,12 @@ Output: runs/{run}/ with run = rl-{model_id}-{dataset}-G{G}-s{seed}[-{tag}]
 Resume (added for the IDEA-20261128-01 D/E handoff; without these flags nothing changes):
     python scripts/grpo.py --config C.yaml --resume-from <run>/ckpt/step-350 [--resume-rollouts <run>/rollouts.jsonl]
   --save-trainer-state  also write ckpt/step-{N}/trainer_state.pt (AdamW moments, LR scheduler, sampler RNG,
-                        queue and online p, torch CPU/CUDA RNG), so a later interruption resumes exactly.
+                        queue and online p, torch CPU/CUDA RNG) for stateful continuation.
   --resume-from DIR     continue a run from checkpoint DIR = .../ckpt/step-N into a NEW run directory
                         (paths.runs must not hold metrics.jsonl yet; the original logs are never appended to).
                         The policy is loaded from DIR, the KL reference from rl.base as before; steps N+1..rl.steps
                         run with the unchanged schedule (no eval at step N, evals/saves at the same steps).
-    With DIR/trainer_state.pt: exact resume (same state as the uninterrupted run at the end of step N).
+    With DIR/trainer_state.pt: restore the saved training state at the end of step N.
     Without it (the formal D/E checkpoints): warm restart. The LR scheduler is stepped N times (same LR per
     step), the static sampler is fast-forwarded N draws (same prompts per step), --resume-rollouts replays
     the online p / seen counters from the original rollouts log (logged stats only), AdamW starts with
@@ -244,7 +244,7 @@ def main(argv: list[str] | None = None) -> dict:
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--preflight", action="store_true", help="validate assets, task identity and device; no training/log writes")
     ap.add_argument("--save-trainer-state", action="store_true",
-                    help="also save optimizer/scheduler/sampler/RNG state with every checkpoint (exact resume)")
+                    help="also save optimizer/scheduler/sampler/RNG state with every checkpoint")
     ap.add_argument("--resume-from", default=None, help="checkpoint dir .../ckpt/step-N to continue from (new run dir)")
     ap.add_argument("--resume-step", type=int, default=None, help="N (default: parsed from the directory name)")
     ap.add_argument("--resume-rollouts", default=None,
@@ -383,10 +383,12 @@ def main(argv: list[str] | None = None) -> dict:
                 h.update(block)
         resumed["weights_sha256"] = h.hexdigest()
         if state_path.exists():
-            state = torch.load(state_path, map_location=device, weights_only=True)
+            # Sampler arrays and RNG states must stay on CPU. AdamW moves parameter state on load.
+            state = torch.load(state_path, map_location="cpu", weights_only=True)
             resumed["restored"] = restore_trainer_state(state, start, opt, sched, sampler, cuda)
             if cuda and state["cuda_rng"] is None:
                 resumed["not_restored"].append("torch_cuda_rng (state saved on CPU)")
+            del state
         else:
             import warnings
             draws = [sampler.sample(B) for _ in range(start)]  # same prompts per step as the original run

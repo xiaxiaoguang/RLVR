@@ -76,3 +76,37 @@ bash runs/idea-20261128-01-de/job.sh
 `job.sh` 自己加载 [env.sh](env.sh)。监督器会拒绝第二次 smoke，也会拒绝在清理未证实时开工。SIGKILL 或断电之后不要手工改账。
 
 共享交接：`/work/users/lab_admin/shared/IDEA-20261128-01/HANDOFF.md`。使用说明：[USER_GUIDE_ZH.md](USER_GUIDE_ZH.md)。
+
+## Stop state (2026-11-29)
+
+The PI stopped the formal run for transfer to another machine. Use the branch-root `HANDOFF.md`
+to verify and resume the seed0 pair. The launch commands above describe the original run.
+
+- Lab job `20261128-190817-idea-20261128-01-de-9ff904a5de23` started at 2026-11-28 20:01:34 UTC.
+  The host sent SIGTERM at 2026-11-29 22:28:37 UTC. Both workers exited 143. The settled
+  [accounting.json](accounting.json) records verified cleanup.
+- D trained through step 375. The latest checkpoint is `formal/D/ckpt/step-350` in the transfer
+  manifest. The last complete E1–E4 and probe evals were at step 350. At shutdown the
+  step-375 probe had processed 416 of 575 prompts.
+- E trained through step 327 and sampled step 328. The latest checkpoint is
+  `formal/E/ckpt/step-300` in the manifest. The last complete E1–E4 evals were at step 300
+  and the last complete probe was at 325.
+- Smoke charges were D 215 and E 280 GPU seconds. The formal charges were D 95,212 and E 95,212.
+  Total use was 190,919 of 270,000 GPU seconds, leaving 79,081. The 3,087 seconds in
+  [forecast.json](forecast.json) were the predicted headroom at launch.
+- Source checkpoint and rollout directories are under
+  `/data/users/lab_admin/migration/RLVR/runs/idea-20261128-01-de/formal/{D,E}/`.
+  The manifest identifies individual paths, sizes, SHA256 hashes and destination paths.
+  The original environment is `RLVR-rl1080` with lock `/work/users/lab_admin/envs/RLVR-rl1080/uv.lock`.
+- Use Git branch `handoff/idea-20261128-01-de` and private HF repository
+  `EMLight2/rlvr-idea-20261128-01-de`. The weights-only checkpoints require a warm restart
+  with fresh AdamW moments and a reseeded generation RNG. The continuation replays prompt
+  order and sampler counters and advances the learning-rate schedule. Write to a new run
+  directory and splice original and resumed logs at each checkpoint step. Finishing from
+  D 350 and E 300 is forecast to take 93,350 GPU seconds on GTX 1080 Ti, 14,269 above the
+  default cap. The launcher refuses under that cap. The PI decides the destination budget.
+- On the original host, the branch checkout is under `runs/idea-20261128-01-de/handoff-branch/`.
+  Its root `HANDOFF.md` is mirrored at `/work/users/lab_admin/shared/IDEA-20261128-01/HANDOFF.md`.
+  The branch's `runs/idea-20261128-01-de/handoff/stop-state.json` gives the per-arm checks.
+  See `/data/users/lab_admin/migration/RLVR/handoff-e2e/final/REPRO.md` for the isolated CPU run
+  and live remote checks.
