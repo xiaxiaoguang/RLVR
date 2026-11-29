@@ -1,0 +1,10 @@
+name: matched_p_shallow
+model_id: pt-tree-mix-cf0.0035-s0
+n: 500
+seed: 0
+pool_origin: [pilot]
+p_label: relabel
+cells:
+  - {depth: 2, group: L, frac: 1.0, p_range: [0.4, 0.6]}
+match_covariates: [str_len]
+sampler: static

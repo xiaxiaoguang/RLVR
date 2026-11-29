@@ -27,6 +27,21 @@ Output: runs/{run}/ with run = rl-{model_id}-{dataset}-G{G}-s{seed}[-{tag}]
   summary.json      written last: first / final accuracy and step score per eval set, timing (minutes: whole run,
                     eval_minutes: part of it), peak GPU memory of training / evals (marks the run complete)
   ckpt/step-{N}/    rl.save_at fractions and, with rl.save_final, the last step
+
+Resume (added for the IDEA-20261128-01 D/E handoff; without these flags nothing changes):
+    python scripts/grpo.py --config C.yaml --resume-from <run>/ckpt/step-350 [--resume-rollouts <run>/rollouts.jsonl]
+  --save-trainer-state  also write ckpt/step-{N}/trainer_state.pt (AdamW moments, LR scheduler, sampler RNG,
+                        queue and online p, torch CPU/CUDA RNG), so a later interruption resumes exactly.
+  --resume-from DIR     continue a run from checkpoint DIR = .../ckpt/step-N into a NEW run directory
+                        (paths.runs must not hold metrics.jsonl yet; the original logs are never appended to).
+                        The policy is loaded from DIR, the KL reference from rl.base as before; steps N+1..rl.steps
+                        run with the unchanged schedule (no eval at step N, evals/saves at the same steps).
+    With DIR/trainer_state.pt: exact resume (same state as the uninterrupted run at the end of step N).
+    Without it (the formal D/E checkpoints): warm restart. The LR scheduler is stepped N times (same LR per
+    step), the static sampler is fast-forwarded N draws (same prompts per step), --resume-rollouts replays
+    the online p / seen counters from the original rollouts log (logged stats only), AdamW starts with
+    empty moments and torch RNG is seeded with --resume-seed (default 1000 * seed + N).
+  resumed_from.json in the new run directory records what was restored and what was not.
 """
 from __future__ import annotations
 
@@ -154,6 +169,70 @@ def summarise_eval(rows: list[dict]) -> dict:
     return dict(out)
 
 
+TRAINER_STATE = "trainer_state.pt"
+
+
+def resume_step_of(ckpt: Path, given: int | None) -> int:
+    """N of .../ckpt/step-N (must agree with --resume-step if that is given)."""
+    name = ckpt.name
+    parsed = int(name.split("-", 1)[1]) if name.startswith("step-") and name.split("-", 1)[1].isdecimal() else None
+    if given is None and parsed is None:
+        raise SystemExit(f"{ckpt}: not a step-N checkpoint directory; pass --resume-step")
+    if given is not None and parsed is not None and given != parsed:
+        raise SystemExit(f"--resume-step {given} disagrees with checkpoint directory {name}")
+    return given if given is not None else parsed
+
+
+def trainer_state(step: int, opt, sched, sampler, cuda: bool) -> dict:
+    """Everything besides the weights that the next step depends on (weights_only-loadable types)."""
+    return {"format": 1, "step": step, "optimizer": opt.state_dict(), "scheduler": sched.state_dict(),
+            "sampler": {"rng": json.dumps(sampler.rng.bit_generator.state), "queue": torch.from_numpy(sampler._queue.copy()),
+                        "p": torch.from_numpy(sampler.p.copy()), "seen": torch.from_numpy(sampler.seen.copy()),
+                        "last": json.dumps(sampler.last)},
+            "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state() if cuda else None}
+
+
+def restore_trainer_state(state: dict, step: int, opt, sched, sampler, cuda: bool) -> list[str]:
+    if state.get("format") != 1 or state["step"] != step:
+        raise SystemExit(f"trainer state is for step {state.get('step')}, not {step}")
+    opt.load_state_dict(state["optimizer"])
+    sched.load_state_dict(state["scheduler"])
+    s = state["sampler"]
+    sampler.rng.bit_generator.state = json.loads(s["rng"])
+    sampler._queue = s["queue"].numpy().copy()
+    sampler.p = s["p"].numpy().copy()
+    sampler.seen = s["seen"].numpy().copy()
+    sampler.last = json.loads(s["last"])
+    torch.set_rng_state(state["torch_rng"])
+    restored = ["weights", "optimizer", "scheduler", "sampler_rng_queue", "sampler_online_p", "torch_cpu_rng"]
+    if cuda and state["cuda_rng"] is not None:
+        torch.cuda.set_rng_state(state["cuda_rng"])
+        restored.append("torch_cuda_rng")
+    return restored
+
+
+def replay_sampler(sampler, draws: list[np.ndarray], rollouts: Path, pid_index: dict, step: int) -> dict:
+    """Online p / seen counters after `step` steps, replayed from the original rollouts log.
+    Also checks the log's prompts per step against the fast-forwarded draws and its p_online."""
+    by_step: dict[int, list[dict]] = defaultdict(list)
+    for row in read_jsonl(rollouts):
+        if row["step"] <= step:
+            by_step[row["step"]].append(row)
+    if sorted(by_step) != list(range(1, step + 1)):
+        raise SystemExit(f"{rollouts}: steps 1..{step} are not all present")
+    max_dp = 0.0
+    for s in range(1, step + 1):
+        rows = by_step[s]
+        idx = np.array([pid_index[r["pid"]] for r in rows], dtype=np.int64)
+        if not np.array_equal(idx, draws[s - 1]):
+            raise SystemExit(f"{rollouts}: prompts of step {s} differ from the fast-forwarded sampler")
+        sampler.update(idx, torch.tensor([r["rewards"] for r in rows]).mean(1))
+        max_dp = max(max_dp, max(abs(float(sampler.p[i]) - r["p_online"]) for i, r in zip(idx, rows)))
+    if max_dp > 1e-6:
+        raise SystemExit(f"{rollouts}: replayed p_online differs from the log by {max_dp}")
+    return {"rollouts": str(rollouts), "steps_replayed": step, "max_abs_p_online_diff": max_dp}
+
+
 def main(argv: list[str] | None = None) -> dict:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=None, help="YAML overrides for rl.* / data.*")
@@ -164,6 +243,14 @@ def main(argv: list[str] | None = None) -> dict:
                     help="run although the git commit cannot be read (a copy of the repo without .git, or no git)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--preflight", action="store_true", help="validate assets, task identity and device; no training/log writes")
+    ap.add_argument("--save-trainer-state", action="store_true",
+                    help="also save optimizer/scheduler/sampler/RNG state with every checkpoint (exact resume)")
+    ap.add_argument("--resume-from", default=None, help="checkpoint dir .../ckpt/step-N to continue from (new run dir)")
+    ap.add_argument("--resume-step", type=int, default=None, help="N (default: parsed from the directory name)")
+    ap.add_argument("--resume-rollouts", default=None,
+                    help="original rollouts.jsonl: replay online p / seen counters (warm restart only)")
+    ap.add_argument("--resume-seed", type=int, default=None,
+                    help="torch seed for a warm restart without saved RNG state (default 1000 * seed + N)")
     ap.add_argument("overrides", nargs="*")
     args = ap.parse_args(argv)
     overrides = list(args.overrides)
@@ -181,6 +268,19 @@ def main(argv: list[str] | None = None) -> dict:
     model_id = checkpoint_ids(base)[0]
     run_name = run_name_for(cfg)
     run_dir = resolve(cfg["paths"]["runs"]) / run_name
+    resume_dir = resolve(args.resume_from) if args.resume_from else None
+    start = 0
+    if resume_dir is not None:
+        check_checkpoint_files(resume_dir)
+        start = resume_step_of(resume_dir, args.resume_step)
+        if not 0 < start < rc["steps"]:
+            raise SystemExit(f"resume step {start} must be in 1..{rc['steps'] - 1}")
+        if os.path.abspath(resume_dir).startswith(os.path.abspath(run_dir) + os.sep):
+            raise SystemExit("--resume-from must not lie inside the new run directory")
+        if (run_dir / "metrics.jsonl").exists():
+            raise SystemExit(f"{run_dir} already has logs; a resumed run needs a new paths.runs")
+    elif args.resume_rollouts or args.resume_step is not None or args.resume_seed is not None:
+        raise SystemExit("--resume-step/--resume-rollouts/--resume-seed need --resume-from")
     if (run_dir / "metrics.jsonl").exists() and not args.overwrite and not args.preflight:
         raise SystemExit(f"{run_dir} already exists; move it away, pass --overwrite or set rl.tag")
     commit = git_commit()
@@ -201,7 +301,7 @@ def main(argv: list[str] | None = None) -> dict:
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
     torch.manual_seed(seed)
-    model, tok = load_model(base, device)
+    model, tok = load_model(resume_dir if resume_dir is not None else base, device)
     from rlvr.task import make_task
     task = make_task(cfg["task"])
     if hasattr(task, "validate_lengths"):
@@ -223,8 +323,14 @@ def main(argv: list[str] | None = None) -> dict:
                "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES")}
     if device.type == "cuda":
         runtime.update(gpu=torch.cuda.get_device_name(device), capability=torch.cuda.get_device_capability(device))
+    if resume_dir is not None:
+        ck_cfg = load_run_config(resume_dir)
+        for k in FROZEN_SECTIONS:
+            if merge(PARAMS_DEFAULTS, {k: ck_cfg[k]})[k] != cfg[k]:
+                raise SystemExit(f"resume checkpoint {resume_dir} has a different '{k}' section")
     if args.preflight:
         print(json.dumps({"status": "preflight_passed", "runtime": runtime, "base": str(base),
+                          "resume_from": str(resume_dir) if resume_dir else None, "resume_step": start,
                           "dataset": str(ds_path), "n_problems": len(problems), "eval_sets": list(eval_sets),
                           "task_fingerprint": getattr(task, "fingerprint", None),
                           "B": rc["prompts_per_step"], "G": rc["group_size"],
@@ -264,6 +370,57 @@ def main(argv: list[str] | None = None) -> dict:
                              {"params": no_decay, "weight_decay": 0.0}], lr=rc["lr"])
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / max(1, rc["warmup_steps"])))
     save_steps = {max(1, round(f * steps)) for f in rc["save_at"]} | ({steps} if rc["save_final"] else set())
+
+    resumed = None
+    if resume_dir is not None:
+        state_path = resume_dir / TRAINER_STATE
+        resumed = {"from": str(resume_dir), "step": start, "trainer_state": state_path.exists(),
+                   "weights_sha256": None, "restored": [], "not_restored": []}
+        import hashlib
+        h = hashlib.sha256()
+        with (resume_dir / "model.safetensors").open("rb") as f:
+            for block in iter(lambda: f.read(8 << 20), b""):
+                h.update(block)
+        resumed["weights_sha256"] = h.hexdigest()
+        if state_path.exists():
+            state = torch.load(state_path, map_location=device, weights_only=True)
+            resumed["restored"] = restore_trainer_state(state, start, opt, sched, sampler, cuda)
+            if cuda and state["cuda_rng"] is None:
+                resumed["not_restored"].append("torch_cuda_rng (state saved on CPU)")
+        else:
+            import warnings
+            draws = [sampler.sample(B) for _ in range(start)]  # same prompts per step as the original run
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")  # "scheduler.step() before optimizer.step()"
+                for _ in range(start):
+                    sched.step()
+            resumed["restored"] = ["weights", "scheduler (stepped N times)", "sampler order (fast-forwarded N draws)"]
+            if args.resume_rollouts:
+                pid_index = {p.pid: i for i, p in enumerate(problems)}
+                if len(pid_index) != len(problems):
+                    raise SystemExit("dataset pids are not unique; cannot replay rollouts")
+                resumed["replay"] = replay_sampler(sampler, draws, resolve(args.resume_rollouts), pid_index, start)
+                resumed["restored"].append("sampler online p / seen (replayed from rollouts)")
+            else:
+                resumed["not_restored"].append("sampler online p / seen (logged stats only; pass --resume-rollouts)")
+            resumed["resume_seed"] = args.resume_seed if args.resume_seed is not None else 1000 * seed + start
+            torch.manual_seed(resumed["resume_seed"])
+            resumed["not_restored"] += ["AdamW moments and step counts (fresh optimizer)",
+                                        "torch CPU/CUDA RNG (reseeded with resume_seed)"]
+        resumed["lr_next_step"] = sched.get_last_lr()[0]
+        (run_dir / "resumed_from.json").write_text(json.dumps(resumed, indent=2) + "\n")
+        (run_dir / "run_config.yaml").write_text(yaml.safe_dump({**run_cfg, "env": env, "resumed_from": resumed},
+                                                                sort_keys=False))
+        print(f"resumed from {resume_dir} at step {start}: restored {resumed['restored']}; "
+              f"not restored {resumed['not_restored']}", flush=True)
+
+    def save_checkpoint(step: int) -> None:
+        path = run_dir / "ckpt" / f"step-{step}"
+        save_model(model, tok, run_cfg, path)
+        if args.save_trainer_state:
+            tmp = path / (TRAINER_STATE + ".writing")
+            torch.save(trainer_state(step, opt, sched, sampler, cuda), tmp)
+            os.replace(tmp, path / TRAINER_STATE)
 
     metrics_f = (run_dir / "metrics.jsonl").open("w")
     rollouts_f = (run_dir / "rollouts.jsonl").open("w")
@@ -314,10 +471,11 @@ def main(argv: list[str] | None = None) -> dict:
         return names
 
     t_run = time.monotonic()  # summary minutes: the whole run, step-0 eval included
-    evaluate(0, names_due(0))  # also confirms the right checkpoint was loaded
+    if resume_dir is None:
+        evaluate(0, names_due(0))  # also confirms the right checkpoint was loaded
     t_start = time.monotonic()  # ETA: training steps only
     window: list[dict] = []
-    for step in range(1, steps + 1):
+    for step in range(start + 1, steps + 1):
         if cuda:
             torch.cuda.reset_peak_memory_stats(device)
         t0 = time.monotonic()
@@ -364,7 +522,7 @@ def main(argv: list[str] | None = None) -> dict:
         if step % rc["log_every"] == 0 or step == steps:
             avg = {k: float(np.mean([w[k] for w in window])) for k in
                    ("mean_reward", "signal_frac", "entropy", "grad_norm", "mean_len", "sec_rollout", "sec_update")}
-            eta = (steps - step) * (time.monotonic() - t_start) / step / 60
+            eta = (steps - step) * (time.monotonic() - t_start) / (step - start) / 60
             print(f"step {step}/{steps} reward {avg['mean_reward']:.3f} signal {avg['signal_frac']:.2f} "
                   f"entropy {avg['entropy']:.4f} gn {avg['grad_norm']:.2f} len {avg['mean_len']:.0f} "
                   f"{avg['sec_rollout']:.1f}+{avg['sec_update']:.1f}s/step eta {eta:.0f}m", flush=True)
@@ -372,7 +530,7 @@ def main(argv: list[str] | None = None) -> dict:
             rollouts_f.flush()
         evaluate(step, names_due(step))
         if step in save_steps:
-            save_model(model, tok, run_cfg, run_dir / "ckpt" / f"step-{step}")
+            save_checkpoint(step)
 
     for f in (metrics_f, rollouts_f, eval_f, eval_problems_f):
         if f:
@@ -397,6 +555,8 @@ def main(argv: list[str] | None = None) -> dict:
         "steps_final": step_evals[max(step_evals)] if step_evals else {},
         "ckpt": str(run_dir / "ckpt" / f"step-{steps}") if rc["save_final"] else None,
     }
+    if resumed is not None:  # this summary covers steps start+1..steps only; splice with the original run
+        summary.update(start_step=start, resumed_from=resumed)
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=1))
     print(f"{run_name}: done in {summary['minutes']:.1f} min; "
           + " ".join(f"{n} {eval_first[n]['all']:.3f}->{eval_final[n]['all']:.3f}" for n in eval_final),
