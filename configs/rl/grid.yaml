@@ -1,0 +1,14 @@
+# The grid of depth and pass rate: six arms (depth 2 or 4 x low, middle or high first label) on the base
+# model pt-tree-mix-cf0.0035-s0; the sets come from scripts/make_grid_sets.py and the depth-5 test set D5
+# from scripts/make_depth5_set.py (both files go in the base checkpoint's eval folder, data/tree-v1/eval/v1/).
+#   python scripts/grpo.py --config configs/rl/grid.yaml seed=0 rl.base=checkpoints/tree-v1/pt-tree-mix-cf0.0035-s0 \
+#       data.dataset=data/tree-v1/datasets/pt-tree-mix-cf0.0035-s0/grid_d4H_mid_s0.jsonl
+# Full test every 50 steps, the cell test (cell.jsonl) every 25; step 0 and the last step evaluate both.
+# Memory settings (rl.gen_batch_size, rl.micro_batch_tokens, eval.batch_size) are passed as overrides.
+rl:
+  steps: 100
+  eval_sets: [E1, E2, E3, E4, D5]
+  eval_every: 50
+  probe_set: cell
+  probe_every: 25
+  save_final: true
