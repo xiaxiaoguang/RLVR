@@ -9,7 +9,7 @@ add the decision to the [decision log](#decision-log). Round-by-round pretrainin
 
 Team: Yupeng Su (pretraining), Hanzhong Cao (RL post-training and laws), Jay Lesner (evaluation and analysis).
 
-## Status (2026-11-18)
+## Status (2026-11-25)
 
 - **v1 base models:** all four candidates are trained and fully calibrated
   ([v1 results summary](#v1-results-summary)). They stay available as chain-only reference models and for building
@@ -29,8 +29,11 @@ Team: Yupeng Su (pretraining), Hanzhong Cao (RL post-training and laws), Jay Les
   `/global/cfs/cdirs/m4788/yupengsu/rlvr/{checkpoints,runs,data}/tree-v1/`. Both pass the gate; the go criterion is
   narrowly missed (below). Open for the team: use these models for v2 (with 405 E problems per arm, more d4-H
   candidates, or another comp_frac) or fall back to the v1 models with Jay's pool expansion.
-- **RL:** GRPO (`scripts/grpo.py`) and the sweep runner (`scripts/rl_sweep.py`) are implemented and smoke-tested on
-  the v1 round-1 checkpoints ([GRPO](#grpo-hanzhong)); no RL experiment of the design has been run yet.
+- **RL (2026-11-25):** GRPO (`scripts/grpo.py`) and the sweep runner (`scripts/rl_sweep.py`) are implemented,
+  smoke-tested on the v1 round-1 checkpoints and ported to the lab GTX 1080 Ti (decision 14). A 20-step run on
+  `pt-tree-mix-cf0.0035-s0` trains end to end. A paired 500-step run of both v2 base models on the same pool is in
+  progress (cf0.0035 at step ~280: E2 .344 → .379, E4 .271 → .333 by step 250). Phases 0–3 have not started.
+  Details in [`rl.md`](rl.md).
 - **Tree-v1 stage A (2026-11-16):** rotate_by_sum was not learned (E1 .12) and is replaced by rotate_by_first
   (decision 12); on the revised table **all 24 operators pass** (E1 .997), so the operator table is fixed.
 - **Tree-v1 stage B (2026-11-16): no D/E pair** at comp_frac 3.2e-4 / 6.4e-4 / 1.28e-3 (best: depth 2 mean p .39,
@@ -47,6 +50,7 @@ Newest first. "Proposed by" is who raised it in the team discussion.
 
 | # | date | question | decision | proposed by |
 | --- | --- | --- | --- | --- |
+| 14 | 2026-11-21 | Can local GRPO run on the lab GTX 1080 Ti (Pascal: no bf16, 11 GB)? | Yes, with execution settings only: fp32 on GPUs below capability 8 (`rlvr/precision.py`), generation batch 1 and 1024-token micro-batches (`configs/rl/1080ti.yaml`), and a `--preflight` mode. B, G, lengths, reward and all scientific settings are unchanged. Runs and results in [`rl.md`](rl.md). | local readiness tasks |
 | 13 | 2026-11-17 | Stage B round 1 found no D/E pair: the depth curve is too steep (mean p d2 .39, d3 .05, d4 .002 at comp_frac 1.28e-3), and raising comp_frac alone shifts the curve without flattening it (d4 near .5 means d2 near 1; depth 5 is never trained, so d3/d5 cannot pair either) | Round 2 changes the **composition depth mix** from {2: .6, 3: .35, 4: .05} to **{2: .3, 3: .35, 4: .35}** (`configs/pretrain/tree/mix.yaml`) at comp_frac 2e-3 / 3.5e-3 / 6e-3; per supervised token this gives ~9–27× the depth-4 examples of round 1's 1.28e-3 run and 0.6–1.9× the depth-2 ones. v1's way of pairing d2-L with d4-H (h_ratio .9 and H-only depth 4) is not used: it makes D and E differ in exposure as well as depth, the confound tree-v1 removed (h_ratio .5, h_only_depths [] stay). Round 2 trains and calibrates only (`--skip-pool`); the 10,000-candidate pilot pool is labelled afterwards, on one node, for a model whose calib labels have a D/E pair. | Yupeng |
 | 12 | 2026-11-16 | rotate_by_sum is not learned in tree-v1 stage A (E1 .12, no progress from step 1000 to 2000) | Replace it with **rotate_by_first** (rotate x left by y[0] mod n): still a rotation set by the other operand, but it reads one symbol instead of a sum over the whole string mod n (a parity-like reduction). It keeps id F10 and its place in H, so H and L keep 6 / 4 / 2 operators. Stage A is re-run on the revised table; the first recipe's generated data is kept in `data/tree-v1-rotate_by_sum/`. | Yupeng |
 | 11 | 2026-11-16 | How are the D/E cells defined in tree-v1, where depth and n_ops differ? | Fixed before stage B, applied to its data ([Matched cells](#matched-cells-v2)): a cell is (depth, group) as in the calib set; D/E pairs need E.depth ≥ D.depth + 2 within RL depths 1–5; pairs are ranked by the smaller of the two cells' calib shares of non-skippable problems with p̂ in [0.4, 0.6]. Depth is the axis because H2 is tested on E3 (depth 6–8); n_ops, n_binary, n_ternary, max_live_values and token length are reported for D and E as covariates, and input length is matched. | Yupeng |
@@ -202,12 +206,12 @@ parameterisation) and Data Mixing Laws (parametric formulas).
 | [The Art of Scaling RL Compute](https://arxiv.org/abs/2510.13786) (ScaleRL, ICLR 2026) | sigmoid fit of compute vs performance, separating ceiling A and efficiency B; loss aggregation, normalisation, curricula mostly affect efficiency | curve parameterisation; tests H3 |
 | [RegMix](https://arxiv.org/abs/2407.01492) | 512 models of 1M parameters + regression predict unseen data mixtures | "many small runs + regression" screening |
 | [Data Mixing Laws](https://arxiv.org/abs/2403.16952) | performance is a predictable function of the data mixture, predictable before training | parametric formula form |
-| [Can GRPO Transcend Its Pretraining Origin?](https://arxiv.org/abs/2510.15990) | from-scratch transformers, effect of the pretraining distribution on GRPO | precedent for controlling the model through pretraining; does not study RL data make-up |
+| [Can GRPO Transcend Its Pretraining Origin?](https://arxiv.org/abs/2510.15990) | from-scratch transformers, effect of the pretraining distribution on GRPO | precedent for controlling the model through pretraining; also varies the depth of the GRPO data (§5.1), but does not report the pass rate of the GRPO prompts |
 | [Outcome-Based RL ... Only With the Right Data](https://arxiv.org/abs/2601.15158) (NeurIPS 2026) | theory: the training distribution needs enough easy samples for RL to learn extrapolating reasoning | we test whether easy samples matter for their content or because they give reward |
-| [From f(x) and g(x) to f(g(x))](https://arxiv.org/abs/2509.25123) (ICLR 2026) | string function-composition task; RL teaches composing atomic skills | direct source of the task |
+| [From f(x) and g(x) to f(g(x))](https://arxiv.org/abs/2509.25123) | string function-composition task; RL teaches composing atomic skills | direct source of the task |
 | [No Regrets / SFL](https://arxiv.org/abs/2408.15099) (NeurIPS 2024) | classic RL curricula: environments with mixed success work best | learnability baseline |
-| [Reasoning Depth and Environment Complexity](https://arxiv.org/abs/2605.26934) | both difficulty axes need coverage; uniform mixing beats staged curricula | already answers "which difficulty axis matters"; we do not repeat it |
-| [Mechanistic Role of Sample Difficulty](https://arxiv.org/abs/2605.28388) | success rate as difficulty proxy; medium difficulty is best | difficulty and p entangled, exactly what we separate |
+| [Reasoning Depth and Environment Complexity](https://arxiv.org/abs/2605.26934) | both difficulty axes need coverage; uniform mixing beats staged curricula | compares two structural axes (depth, distractor complexity) and never measures the pass rate of the training data (§2.1, §2.4), so our question stays open |
+| [Mechanistic Role of Sample Difficulty](https://arxiv.org/abs/2605.28388) | success rate as difficulty proxy; "easy and medium-difficulty problems yield the strongest and most stable reasoning improvements" (abstract) | difficulty and p entangled, exactly what we separate |
 
 **Do not claim "first".** The proposal says "to our knowledge"; repeat the literature search before writing up.
 
@@ -595,6 +599,7 @@ given by the generator, and model-relative difficulty (success rate p), measured
 4. Output `data/labels/{model_id}.parquet` with columns `pid, depth, funcs, group, str_len, n_correct, k, p_hat,
    ci_lo, ci_hi, model_id` (tree-v1 adds the structure variables and the task fingerprint); relabelled problems also have `n_correct_relabel,
    k_relabel, p_hat_relabel, ci_lo_relabel, ci_hi_relabel`.
+   Beside it, `{model_id}.meta.json` (a copy of `runs/{model_id}/calib/label_meta.json`) records how the labels were made (weights sha256, git commit, `label` config, seed and ranks, env, flags); an unknown commit stops the run unless `--allow-unknown-commit`. Existing label files are not replaced unless `--overwrite` (exit code 2), `--reuse-calib` refuses calib labels made differently, and `python -m rlvr.label_meta A B` compares two meta files (rules: `scripts/calibrate.py` header, `rlvr/label_meta.py`).
 5. Cost (measured in v1): ~730 sequences/s on 4 GPUs; calibration, pool labelling and relabelling take ~35–50 min per
    model.
 
@@ -665,7 +670,7 @@ match_covariates: [str_len]   # lengths vary, so match them to the control group
 | heatmap | depth_k | only depth k (k = 1…5), and the uniform mix | main goal: make-up × model level |
 | A | uniform_pool | uniform over the whole RL pool | "all data is fine" baseline; also mid vs midbal (decision 3) |
 | B | online_filter | whole pool, keep only problems with 0 < p < 1 during training | common practice |
-| C | learnability | sample in proportion to p(1 − p) (SFL) | learnability baseline |
+| C | learnability | sample in proportion to p(1 − p), the learnability score of SFL (SFL itself keeps the top K levels by that score and samples them uniformly, Alg. 2) | learnability baseline |
 | D | matched_p_shallow | simple cell, p ∈ [0.4, 0.6] (v1: depth 2, L) | decoupling |
 | E | matched_p_deep | complex cell, p ∈ [0.4, 0.6] (v1: depth 4, H) | decoupling |
 | F | predicted_p | whole pool weighted by p(1 − p) with p from a cheap regressor on problem features | can selection skip labelling? (from the proposal) |
@@ -685,9 +690,10 @@ teacher-forced completion log-probs, micro-batched update), `rlvr/sampler.py` (s
 samplers and online p(t)), `scripts/grpo.py` (one run) and `scripts/rl_sweep.py` (checkpoints × datasets × seeds ×
 grid, one run per GPU, resumable); usage in the README. A run inherits task, model, splits, paths, eval version and
 length budgets from the base checkpoint's `run_config.yaml`, so the same commands work for chain-v1 and tree-v1
-checkpoints. **Status:** implemented and smoke-tested on the v1 round-1 checkpoints (`tests/test_grpo.py`: advantages,
+checkpoints. **Status:** implemented, smoke-tested on the v1 round-1 checkpoints and run on the v2 base models on a
+GTX 1080 Ti ([`rl.md`](rl.md)). Tests (`tests/test_grpo.py`): advantages,
 log-probs equal to generation scores, update equal to the hand-written policy gradient, micro-batch invariance,
-samplers, a tiny end-to-end run). Not done yet: the TRL `GRPOTrainer` cross-check, pass@k, the A/B/C_mid fits.
+samplers, a tiny end-to-end run. Not done yet: the TRL `GRPOTrainer` cross-check, the A/B/C_mid fits.
 
 ### One step
 
@@ -735,6 +741,9 @@ update) at ~100-token completions, ~13 GB; a full E1–E4 greedy evaluation ~55 
 schedule ~35–40 min. Longer completions (deeper problems, tree-v1) are slower in proportion. At ~40 min, 135 runs are
 ~90 GPU-hours, ~22 node-hours. If it is much slower, speed up generation (vLLM or a static KV cache) before shrinking
 the plan.
+**On the lab GTX 1080 Ti** (fp32, generation batch 1, tree-v1 ~140-token completions) a step takes ~112 s and a full
+E1–E4 + probe evaluation ~1.7 h, so a 500-step run with the default evaluation schedule takes ~37 h
+([`rl.md`](rl.md#measured-cost-on-the-1080-ti)).
 
 ### Common pitfalls
 
@@ -784,12 +793,13 @@ One directory per run, `runs/{run_name}/`, named `pt-{level}-s{seed}` (pretraini
 
 | file | content per line |
 | --- | --- |
-| `run_config.yaml` | full config + git commit |
+| `run_config.yaml` | full config + git commit (RL also `env`: torch version, GPU name and memory in GiB; not saved with checkpoints) |
 | `stats.json` (pretraining) | examples and tokens actually consumed per component / depth / group / function |
 | `rollouts.jsonl` | one row per (step, problem): `step, pid, depth, group, str_len, rewards[G], lens[G], p_online, completions[G]` (`rl.log_completions=false` drops the texts) |
-| `metrics.jsonl` | `step, mean_reward, signal_frac, entropy, mean_len, grad_norm, kl_to_base, lr` (pretraining also `tok_per_s, mfu` and loss per depth; RL also `rollouts, trunc_frac, loss, reward_d{d}, signal_d{d}`, sampler state and time per step, `kl_to_base` every `rl.kl_every` steps) |
-| `summary.json` (RL) | written last: first and last greedy accuracy per evaluation set, training reward, time; `rl_sweep.py` uses it to see that a run finished |
-| `eval.jsonl` | `step, eval_set, depth, group, greedy_acc, pass@k…, step_score, format_err` |
+| `metrics.jsonl` | `step, mean_reward, signal_frac, entropy, mean_len, grad_norm, kl_to_base, lr` (pretraining also `tok_per_s, mfu` and loss per depth; RL also `rollouts, trunc_frac, loss, reward_d{d}, signal_d{d}`, sampler state and time per step, `kl_to_base` every `rl.kl_every` steps, `gpu_mem_gb` peak GPU memory of the step on CUDA) |
+| `summary.json` (RL) | written last: first and last greedy accuracy per evaluation set, training reward, time (`minutes` the whole run from the step-0 eval, `eval_minutes` the part spent in evals), peak GPU memory `gpu_mem_gb` (training steps) and `eval_gpu_mem_gb` (evals), `None` on CPU; `rl_sweep.py` uses it to see that a run finished |
+| `eval.jsonl` | `step, eval_set, depth, group, greedy_acc, pass@k…, step_score, step_frac, format_err` (pass@k only with `eval.pass_k_samples` > 0; off by default); the overall row of each set (depth and group `all`) also `sec`, that set's eval wall time |
+| `eval_problems.jsonl` (RL) | one row per (eval step, eval set, problem): `step, eval_set, pid, correct, n_correct, err_type, err_step` (problem fields join by `pid` from the eval set files; `rl.log_eval_problems=false` drops the file) |
 
 ### Offline analysis
 
@@ -901,7 +911,7 @@ The main risk is still that simple and complex problems do not both have enough 
 - [x] v1 comp_frac levels, pos_offset_max 128, 24 unary functions
 - [x] Fourth base model: midbal (h_ratio 0.5)
 - [x] Spread depths, midbal matched cells, strong comp_frac (decisions 2–4)
-- [x] Upload the v1 checkpoints to Hugging Face and put the repo name in [Status](#status-2026-11-16)
+- [x] Upload the v1 checkpoints to Hugging Face and put the repo name in [Status](#status-2026-11-25)
 - [x] Gate rules from decisions 2–3 in code and configs (2026-11-15)
 - [x] Operator set and code for the tree task: tree-v1 (decision 10)
 - [ ] Check that the Hugging Face v1 checkpoints load with `load_model` after download
