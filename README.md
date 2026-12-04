@@ -195,6 +195,17 @@ python scripts/build_dataset.py configs/datasets/learnability.yaml --model-id pt
   and an end-to-end tiny run. Not done yet: the TRL `GRPOTrainer` cross-check and the
   A/B/C_mid curve fits.
 
+## Experiments and figures
+
+Each experiment has a folder in `experiments/` with a `README.md` (the question, the commands in order). The scripts that ran it are in `run/`, and the scripts that judge it are in `analysis/`. Generic runners stay in `scripts/` (e.g. `queue_runs.sh`, `remote_setup.sh`). Analysis helpers shared between experiments are in `rlvr/analysis.py`. Plots go to `figures/<experiment>/`. Only the CSV file of each plot is in git. A script in the experiment's `analysis/` (for the grid, `plot_figures.py`) draws the PNG and PDF files from the CSV files. It does not need `runs/`, which is not in git.
+
+| Folder | Question |
+| --- | --- |
+| [`experiments/d-vs-e/`](experiments/d-vs-e/README.md) | First D-vs-E comparison with sets of 500 |
+| [`experiments/paired-rl/`](experiments/paired-rl/README.md) | Paired RL runs of the two v2 base models |
+| [`experiments/depth-passrate-grid/`](experiments/depth-passrate-grid/README.md) | Does depth or pass rate decide what a problem teaches? Figures: [`figures/depth-passrate-grid/`](figures/depth-passrate-grid/README.md) |
+| [`experiments/sampler-ac/`](experiments/sampler-ac/README.md) | Random sampling against the p(1 − p) sampler |
+
 ## Parameters and registries
 
 All defaults live in `rlvr/params.py`; YAML files and CLI arguments only override them, and

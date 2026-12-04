@@ -26,6 +26,10 @@ Spec keys:
   exclude_skippable: false (default) | true. true: skippable problems are not eligible in any cell.
                    `skippable` comes from the pool rows if they have it, else from the labels (by pid);
                    an error if neither has it. Covariate proportions still come from the whole pool.
+  exclude_eval:    false (default) | true. true: pool problems that are in any file of
+                   <data>/eval/<eval.version>/*.jsonl are dropped before the cells are drawn (the same
+                   files scripts/grpo.py checks for leaks; pass the base checkpoint's run_config.yaml as
+                   --config so the version is the run's). Covariate proportions come from the rest.
 
 --pool takes one or more files; their rows are concatenated in the order given (a pid in two
 rows is an error). Labels with a `source` column carry it into the output rows and meta.
@@ -49,7 +53,7 @@ import pandas as pd  # noqa: E402
 from rlvr.config import load_config, load_yaml, resolve, task_and_splits  # noqa: E402
 from rlvr.difficulty import WEIGHTS, in_p_range, p_bin  # noqa: E402
 from rlvr.gate import RELABEL_COLS  # noqa: E402
-from rlvr.io import combination_keys, load_frame, write_jsonl  # noqa: E402
+from rlvr.io import combination_keys, load_frame, read_jsonl, write_jsonl  # noqa: E402
 
 
 class SpecError(RuntimeError):
@@ -57,7 +61,7 @@ class SpecError(RuntimeError):
 
 
 SPEC_KEYS = {"name", "n", "seed", "model_id", "cells", "match_covariates", "n_unique_combos",
-             "weight", "sampler", "pool_origin", "p_label", "exclude_skippable"}
+             "weight", "sampler", "pool_origin", "p_label", "exclude_skippable", "exclude_eval"}
 CELL_KEYS = {"frac", "depth", "group", "p_bin", "p_range", "n_ops", "n_binary", "n_ternary", "shape_id", "max_live_values"}
 LABEL_COLS = ["pid", "p_hat", "n_correct", "k", "ci_lo", "ci_hi"]
 P_LABELS = {"first": "p_hat", "relabel": "p_hat_relabel"}
@@ -74,8 +78,9 @@ def validate_spec(spec: dict) -> None:
             errors.append(f"missing '{k}'")
     if spec.get("p_label", "first") not in P_LABELS:
         errors.append(f"p_label must be one of {list(P_LABELS)}")
-    if not isinstance(spec.get("exclude_skippable", False), bool):
-        errors.append("exclude_skippable must be true or false")
+    for k in ("exclude_skippable", "exclude_eval"):
+        if not isinstance(spec.get(k, False), bool):
+            errors.append(f"{k} must be true or false")
     if spec.get("weight") is not None:
         try:
             WEIGHTS.build(spec["weight"])
@@ -133,9 +138,16 @@ def draw(sub: pd.DataFrame, k: int, rng, weight_fn, p_col: str = "p_hat") -> pd.
     return sub.iloc[rng.choice(len(sub), size=k, replace=False, p=w)]
 
 
-def build(spec: dict, pool: pd.DataFrame, labels: pd.DataFrame | None) -> pd.DataFrame:
+def build(spec: dict, pool: pd.DataFrame, labels: pd.DataFrame | None,
+          eval_pids: set | None = None) -> pd.DataFrame:
     rng = np.random.default_rng(spec.get("seed", 0))
     df = pool[pool.origin.isin(spec.get("pool_origin", ["base"]))]
+    n_eval_excluded = None
+    if spec.get("exclude_eval"):
+        held = df.pid.isin(eval_pids)
+        n_eval_excluded = int(held.sum())
+        print(f"  exclude_eval: {n_eval_excluded} of {len(df)} candidates are in the eval sets and not eligible")
+        df = df[~held]
     p_col = P_LABELS[spec.get("p_label", "first")]
     eligible = np.ones(len(df), dtype=bool)
     if labels is not None:
@@ -213,6 +225,8 @@ def build(spec: dict, pool: pd.DataFrame, labels: pd.DataFrame | None) -> pd.Dat
     out = out.sample(frac=1, random_state=int(rng.integers(2**31))).reset_index(drop=True)
     if skip is not None:  # read by summarize()
         out.attrs["n_skippable_excluded_by_cell"] = excluded
+    if n_eval_excluded is not None:
+        out.attrs["n_eval_excluded"] = n_eval_excluded
     return out
 
 
@@ -232,6 +246,8 @@ def summarize(out: pd.DataFrame) -> dict:
         s["by_source"] = {k: int(v) for k, v in out.source.value_counts().sort_index().items()}
     if "n_skippable_excluded_by_cell" in out.attrs:
         s["n_skippable_excluded_by_cell"] = out.attrs["n_skippable_excluded_by_cell"]
+    if "n_eval_excluded" in out.attrs:
+        s["n_eval_excluded"] = out.attrs["n_eval_excluded"]
     return s
 
 
@@ -283,8 +299,16 @@ def main():
                 raise SpecError(f"{name}: labels not found at {lp}")
             labels = pd.read_parquet(lp)
             out_dir = out_dir / model_id
+        eval_pids = None
+        if spec.get("exclude_eval"):
+            eval_dir = data / "eval" / base["eval"]["version"]
+            files = sorted(eval_dir.glob("*.jsonl"))
+            if not files:
+                raise SpecError(f"{name}: exclude_eval, but {eval_dir} has no .jsonl files")
+            eval_pids = {r["pid"] for f in files for r in read_jsonl(f)}
+            spec["eval_files"] = [f"{base['eval']['version']}/{f.name}" for f in files]  # recorded in the meta
         try:
-            out = build(spec, pool, labels)
+            out = build(spec, pool, labels, eval_pids)
         except SpecError as e:
             print(f"FAIL {name}: {e}")
             failed.append(name)

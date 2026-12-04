@@ -1,0 +1,51 @@
+panel,test,arm,step,measure,key,mean,sd,min,max,n_seeds,n,base,change,real_vs_base,diff D-mid vs E-mid,diff D-mid vs base,diff E-mid vs base,verdict D-mid vs E-mid,verdict D-mid vs base,verdict E-mid vs base
+a,E2:d4,base,0,share,apply,0.07111,0.0,0.07111,0.07111,1,450.0,,,,0.004,-0.00222,-0.00622,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,base,0,share,copy,0.39778,0.0,0.39778,0.39778,1,450.0,,,,0.00533,0.02178,0.01644,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,base,0,share,ok,0.17111,0.0,0.17111,0.17111,1,450.0,,,,-0.076,-0.04267,0.03333,result,result,no difference (seeds 0-2)
+a,E2:d4,base,0,share,other,0.0,0.0,0.0,0.0,1,450.0,,,,-0.0,0.00267,0.00267,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,base,0,share,wrong_func,0.36,0.0,0.36,0.36,1,450.0,,,,0.06667,0.02044,-0.04622,result,no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,d2H_mid,100,share,apply,0.06889,0.00157,0.06667,0.07111,5,450.0,,,,0.004,-0.00222,-0.00622,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,d2H_mid,100,share,copy,0.41956,0.00243,0.41556,0.42222,5,450.0,,,,0.00533,0.02178,0.01644,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,d2H_mid,100,share,ok,0.12844,0.00365,0.12444,0.13333,5,450.0,,,,-0.076,-0.04267,0.03333,result,result,no difference (seeds 0-2)
+a,E2:d4,d2H_mid,100,share,other,0.00267,0.00099,0.00222,0.00444,5,450.0,,,,-0.0,0.00267,0.00267,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,d2H_mid,100,share,wrong_func,0.38044,0.0029,0.37556,0.38222,5,450.0,,,,0.06667,0.02044,-0.04622,result,no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,d4H_mid,100,share,apply,0.06489,0.0033,0.06,0.06889,5,450.0,,,,0.004,-0.00222,-0.00622,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,d4H_mid,100,share,copy,0.41422,0.01049,0.39778,0.42444,5,450.0,,,,0.00533,0.02178,0.01644,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,d4H_mid,100,share,ok,0.20444,0.01042,0.19333,0.22,5,450.0,,,,-0.076,-0.04267,0.03333,result,result,no difference (seeds 0-2)
+a,E2:d4,d4H_mid,100,share,other,0.00267,0.00099,0.00222,0.00444,5,450.0,,,,-0.0,0.00267,0.00267,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2:d4,d4H_mid,100,share,wrong_func,0.31378,0.00482,0.30667,0.32,5,450.0,,,,0.06667,0.02044,-0.04622,result,no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,base,0,share,apply,0.05795,0.0,0.05795,0.05795,1,1950.0,,,,-0.00595,-0.01333,-0.00738,no difference (seeds 0-2),result,no difference (seeds 0-2)
+a,E2d5+D5,base,0,share,copy,0.33436,0.0,0.33436,0.33436,1,1950.0,,,,0.01764,0.01015,-0.00749,result,no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,base,0,share,ok,0.01949,0.0,0.01949,0.01949,1,1950.0,,,,-0.02636,-0.01067,0.01569,result,result,result
+a,E2d5+D5,base,0,share,other,0.0,0.0,0.0,0.0,1,1950.0,,,,0.00031,0.00031,0.0,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,base,0,share,wrong_func,0.58821,0.0,0.58821,0.58821,1,1950.0,,,,0.01436,0.01354,-0.00082,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,d2H_mid,100,share,apply,0.04462,0.00096,0.04359,0.04564,5,1950.0,,,,-0.00595,-0.01333,-0.00738,no difference (seeds 0-2),result,no difference (seeds 0-2)
+a,E2d5+D5,d2H_mid,100,share,copy,0.34451,0.00358,0.34103,0.34923,5,1950.0,,,,0.01764,0.01015,-0.00749,result,no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,d2H_mid,100,share,ok,0.00882,0.00099,0.00769,0.01026,5,1950.0,,,,-0.02636,-0.01067,0.01569,result,result,result
+a,E2d5+D5,d2H_mid,100,share,other,0.00031,0.00046,0.0,0.00103,5,1950.0,,,,0.00031,0.00031,0.0,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,d2H_mid,100,share,wrong_func,0.60174,0.00245,0.59846,0.60462,5,1950.0,,,,0.01436,0.01354,-0.00082,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,d4H_mid,100,share,apply,0.05056,0.00106,0.04974,0.05231,5,1950.0,,,,-0.00595,-0.01333,-0.00738,no difference (seeds 0-2),result,no difference (seeds 0-2)
+a,E2d5+D5,d4H_mid,100,share,copy,0.32687,0.00526,0.32154,0.33487,5,1950.0,,,,0.01764,0.01015,-0.00749,result,no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,d4H_mid,100,share,ok,0.03518,0.00296,0.03128,0.03949,5,1950.0,,,,-0.02636,-0.01067,0.01569,result,result,result
+a,E2d5+D5,d4H_mid,100,share,other,0.0,0.0,0.0,0.0,5,1950.0,,,,0.00031,0.00031,0.0,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+a,E2d5+D5,d4H_mid,100,share,wrong_func,0.58738,0.00792,0.5759,0.59692,5,1950.0,,,,0.01436,0.01354,-0.00082,no difference (seeds 0-2),no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2:d4,d2H_mid,100,step_err_rate,first,0.13278,0.00406,0.12606,0.13603,5,818.0,0.1335,-0.00072,False,0.01861,-0.00072,-0.01933,result,no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2:d4,d4H_mid,100,step_err_rate,first,0.11416,0.00366,0.10883,0.11815,5,825.2,0.1335,-0.01933,False,0.01861,-0.00072,-0.01933,result,no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2:d4,d2H_mid,100,step_err_rate,middle,0.36892,0.00447,0.36314,0.37385,5,547.6,0.33029,0.03862,False,0.06162,0.03862,-0.023,result,no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2:d4,d4H_mid,100,step_err_rate,middle,0.30729,0.00565,0.29863,0.31271,5,583.2,0.33029,-0.023,False,0.06162,0.03862,-0.023,result,no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2:d4,d2H_mid,100,step_err_rate,last,0.4621,0.00423,0.45556,0.46591,5,176.6,0.39806,0.06404,False,0.09865,0.06404,-0.03461,result,no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2:d4,d4H_mid,100,step_err_rate,last,0.36345,0.01813,0.33745,0.38298,5,232.4,0.39806,-0.03461,False,0.09865,0.06404,-0.03461,result,no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2d5+D5,d2H_mid,100,step_err_rate,first,0.27641,0.00544,0.27059,0.28417,5,4014.0,0.2725,0.0039,False,0.01338,0.0039,-0.00948,result,no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2d5+D5,d4H_mid,100,step_err_rate,first,0.26303,0.00577,0.25709,0.27143,5,4029.6,0.2725,-0.00948,False,0.01338,0.0039,-0.00948,result,no difference (seeds 0-2),no difference (seeds 0-2)
+b,E2d5+D5,d2H_mid,100,step_err_rate,middle,0.59908,0.00262,0.59571,0.60265,5,1189.8,0.56069,0.03838,True,0.0744,0.03838,-0.03602,result,result,result
+b,E2d5+D5,d4H_mid,100,step_err_rate,middle,0.52467,0.00751,0.51405,0.53365,5,1298.2,0.56069,-0.03602,True,0.0744,0.03838,-0.03602,result,result,result
+b,E2d5+D5,d2H_mid,100,step_err_rate,last,0.67206,0.01239,0.65455,0.6879,5,164.6,0.55042,0.12164,True,0.22631,0.12164,-0.10467,result,result,result
+b,E2d5+D5,d4H_mid,100,step_err_rate,last,0.44575,0.01288,0.42943,0.46026,5,315.6,0.55042,-0.10467,True,0.22631,0.12164,-0.10467,result,result,result
+c,E2:d4,d2H_mid,100,paired,fixed,10.2,1.64317,9.0,13.0,5,450.0,,,,-12.2,,,result,,
+c,E2:d4,d2H_mid,100,paired,broken,31.4,1.34164,30.0,33.0,5,450.0,,,,23.4,,,result,,
+c,E2:d4,d4H_mid,100,paired,fixed,22.4,3.36155,19.0,26.0,5,450.0,,,,-12.2,,,result,,
+c,E2:d4,d4H_mid,100,paired,broken,8.0,1.41421,6.0,10.0,5,450.0,,,,23.4,,,result,,
+c,E2d5+D5,d2H_mid,100,paired,fixed,8.4,1.14018,7.0,10.0,5,1950.0,,,,-35.4,,,result,,
+c,E2d5+D5,d2H_mid,100,paired,broken,29.0,1.87083,26.0,31.0,5,1950.0,,,,19.4,,,result,,
+c,E2d5+D5,d4H_mid,100,paired,fixed,43.8,5.06952,39.0,52.0,5,1950.0,,,,-35.4,,,result,,
+c,E2d5+D5,d4H_mid,100,paired,broken,9.6,1.14018,8.0,11.0,5,1950.0,,,,19.4,,,result,,

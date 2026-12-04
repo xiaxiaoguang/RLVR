@@ -16,7 +16,7 @@ label is null where the problem has none). Outputs, all under --out:
                       count in d4H_mid) of the problems left after the hold-back, drawn at random within the
                       bin. Both sets have N = sum(c_b) problems and the same histogram. Each seed is an
                       independent draw (seeds overlap).
-                      d2H_high, d4H_low (seeds 0-2): N problems drawn at random from the cell's remaining ones.
+                      d2H_high, d4H_low (seeds 0-4): N problems drawn at random from the cell's remaining ones.
   datasets/grid_<cell>.jsonl
                       d2H_low, d4H_high: all remaining problems of the cell; every seed of the arm uses it.
   meta.json           inputs (with the label file's SHA256), seeds, bands, N, c_b by bin, counts per file
@@ -56,7 +56,7 @@ POOLS = [f"runs/tree-v1/{MODEL_ID}/calib/pilot_candidates.jsonl",
 BANDS = {"low": (0.03, 0.2, "(lo, hi]"), "mid": (0.3, 0.7, "[lo, hi]"), "high": (0.8, 0.97, "(lo, hi]")}
 CELLS = [f"d{d}H_{b}" for d in (2, 4) for b in BANDS]
 N_TEST = {"d2H_low": 100, "d4H_high": 100}  # others: 200
-SEEDS = {"d2H_mid": range(5), "d4H_mid": range(5), "d2H_high": range(3), "d4H_low": range(3)}  # others: one set
+SEEDS = {"d2H_mid": range(5), "d4H_mid": range(5), "d2H_high": range(5), "d4H_low": range(5)}  # others: one set
 SEED_TEST = 0
 EDGES = np.arange(0, 1.1, 0.1)
 ROW_COLS = LABEL_COLS[1:] + list(RELABEL_COLS.values()) + ["source", "skippable"]
@@ -111,7 +111,9 @@ def main() -> None:
 
     base = load_yaml(resolve(BASE_CONFIG))
     eval_dir = Path(base["paths"]["data"]) / "eval" / base["eval"]["version"]
-    eval_pids = {r["pid"] for f in sorted(resolve(eval_dir).glob("*.jsonl")) for r in read_jsonl(f)}
+    # The script's own cell.jsonl, once moved into the eval dir, is not checked against itself.
+    eval_files = [f for f in sorted(resolve(eval_dir).glob("*.jsonl")) if f.name != "cell.jsonl"]
+    eval_pids = {r["pid"] for f in eval_files for r in read_jsonl(f)}
     labels = pd.read_parquet(resolve(LABELS))
     pool = {r["pid"]: r for p in POOLS for r in read_jsonl(resolve(p))}
 
@@ -158,7 +160,7 @@ def main() -> None:
     reports = {f: set_report(fr, labels, task) for f, fr in frames.items()}
     meta = {"inputs": {"labels": LABELS, "labels_sha256": hashlib.sha256(resolve(LABELS).read_bytes()).hexdigest(),
                        "pools": POOLS, "base_config": BASE_CONFIG, "eval_dir_checked": str(eval_dir),
-                       "eval_files_checked": sorted(f.name for f in resolve(eval_dir).glob("*.jsonl"))},
+                       "eval_files_checked": [f.name for f in eval_files]},
             "seed_test": SEED_TEST, "seeds": {c: list(SEEDS.get(c, [0])) for c in CELLS},
             "bands": {b: {"p_hat": f"{lo} .. {hi}", "interval": iv} for b, (lo, hi, iv) in BANDS.items()},
             "group": "H", "skippable": False,

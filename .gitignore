@@ -42,3 +42,8 @@ venv/
 nohup.out
 wandb/
 core.*
+
+# Figures: the CSV files are in git; draw the PNG and PDF files from them
+# (experiments/depth-passrate-grid/analysis/plot_figures.py)
+figures/**/*.png
+figures/**/*.pdf

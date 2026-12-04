@@ -1,0 +1,17 @@
+# C of Experiment 2 (A against C on the full pool): the 40,000-candidate pilot pool of
+# pt-tree-mix-cf0.0035-s0 without the problems of the eval sets (825 of them are in cell.jsonl);
+# learnability sampler: chance p(1 - p), from the first label p_hat (grpo.py: p init "dataset"), then from the run's rewards.
+# Same rows and order as ac_A_pool; only the sampler differs.
+#   python scripts/build_dataset.py configs/datasets/ac_A_pool.yaml configs/datasets/ac_C_pool.yaml \
+#       --config checkpoints/tree-v1/pt-tree-mix-cf0.0035-s0/run_config.yaml \
+#       --pool runs/tree-v1/pt-tree-mix-cf0.0035-s0/calib/pilot_candidates.jsonl
+# p_range [0, 1] keeps every problem; it makes the spec p-based, so the rows carry the first label p_hat.
+name: ac_C_pool
+model_id: pt-tree-mix-cf0.0035-s0
+n: all
+seed: 0
+cells:
+  - {p_range: [0.0, 1.0], frac: 1.0}
+pool_origin: [pilot]
+exclude_eval: true
+sampler: learnability

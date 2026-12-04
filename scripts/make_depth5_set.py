@@ -1,6 +1,10 @@
 """Make D5, a new depth-5 test set for the grid of depth and pass rate (M3, one depth up for depth-4 arms).
 
-    python scripts/make_depth5_set.py --out <new, empty folder>
+    python scripts/make_depth5_set.py --out <new, empty folder> [--depth 5] [--per-group 500]
+
+--depth and --per-group (added 2026-12-03) make the same kind of set at another depth: D<depth>.jsonl, seed
+5000 + depth. The defaults make D5 as before (seed 5005). D3 and D4 (1,000 per group) were added after the grid
+and A-against-C runs, to narrow the sampling error at depths 3 and 4.
 
 Writes, under --out:
 
@@ -41,7 +45,11 @@ SEED = 5005
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, help="output folder; must not exist or be empty")
-    out = Path(ap.parse_args().out)
+    ap.add_argument("--depth", type=int, default=5)
+    ap.add_argument("--per-group", type=int, default=PER_GROUP)
+    args = ap.parse_args()
+    out, depth, per_group = Path(args.out), args.depth, args.per_group
+    name, seed = f"D{depth}", 5000 + depth
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise SystemExit(f"{out} is not empty")
@@ -53,22 +61,22 @@ def main() -> None:
     pids = {f: {r["pid"] for r in read_jsonl(resolve(f))} for f in excluded}
     exclude = set().union(*pids.values())
 
-    probs = stratified_set(splits, "eval", [5], GROUPS, PER_GROUP, random.Random(SEED), set(exclude))
-    rows = problems_to_rows(task, probs, eval_set="D5")
+    probs = stratified_set(splits, "eval", [depth], GROUPS, per_group, random.Random(seed), set(exclude))
+    rows = problems_to_rows(task, probs, eval_set=name)
 
     new = [r["pid"] for r in rows]
-    assert len(set(new)) == len(new) == PER_GROUP * len(GROUPS), "D5 has a pid twice or the wrong size"
-    assert not set(new) & exclude, "D5 shares a pid with an excluded file"
-    assert all(p.depth == 5 and splits.pool_of(p.pid) == "eval" and not splits.has_heldout(p) for p in probs)
-    assert Counter(p.group for p in probs) == {g: PER_GROUP for g in GROUPS}
+    assert len(set(new)) == len(new) == per_group * len(GROUPS), f"{name} has a pid twice or the wrong size"
+    assert not set(new) & exclude, f"{name} shares a pid with an excluded file"
+    assert all(p.depth == depth and splits.pool_of(p.pid) == "eval" and not splits.has_heldout(p) for p in probs)
+    assert Counter(p.group for p in probs) == {g: per_group for g in GROUPS}
 
-    write_jsonl(out / "D5.jsonl", rows)
+    write_jsonl(out / f"{name}.jsonl", rows)
     by = Counter((r["group"], r["str_len"]) for r in rows)
-    meta = {"base_config": BASE_CONFIG, "seed": SEED, "pool": "eval", "novel": False, "depth": 5,
+    meta = {"base_config": BASE_CONFIG, "seed": seed, "pool": "eval", "novel": False, "depth": depth,
             "n": len(rows), "by_group": dict(Counter(p.group for p in probs)),
             "by_group_and_str_len": {g: {L: by[(g, L)] for L in task.str_lens} for g in GROUPS},
             "excluded_files": {f: len(s) for f, s in pids.items()}}
-    (out / "D5.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+    (out / f"{name}.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print(json.dumps(meta, indent=1))
 
 
