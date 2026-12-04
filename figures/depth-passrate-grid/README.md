@@ -11,5 +11,8 @@ The experiment and its commands: [`experiments/depth-passrate-grid/`](../../expe
 | `z4_errors` | Error analysis of D-mid (depth 2) against E-mid (depth 4) at depths 4 and 5. It shows the type of the first wrong line, the error rate of each third of the chain, and the problems fixed and broken. `z4_errors_by_arm.csv` holds all six arms. | `z4_errors.py` |
 | `z4b_first_error_position` | Where the first error falls in wrong answers, relative to the chain length. | `z4_errors.py` |
 | `z5_step_score` | Change in the step score (correct leading step lines) at depth 5 for the 8 arms, one dot per seed. | `z5_step_score.py` |
+| `f2_gain_curves` | Gain on the arm's own depth (M1r, and M1r / room) against the running total of signal groups. The cell test ran at steps 0, 25, 50, 75 and 100. Each run is one thin line, and seed means are bold. At every equal running total, depth 2 is ahead of depth 4. This figure is not drawn by `plot_figures.py`: redraw it with `f2_gain_curves.py --plot-only`. | `f2_gain_curves.py` |
+| `f2_interval_slopes` | M1r gain per 1,000 signal groups in each 25-step interval, seed means per arm (±1 sd). This is the bend of the curves: gain per signal group falls during the run, except in depth 4 high p. Drawn by `f2_gain_curves.py`. | `f2_gain_curves.py` |
+| `f2_equal_signal_tests.csv` | The rule for "better", depth 2 against depth 4 at equal signal totals. It tests gain per signal group in steps 0–25 and gain at common running totals T. Pairs: mid, low, high, and the depth rows. Table only, no figure. | `f2_gain_curves.py` |
 
 A star or bold value in a figure means that the change passes the project's rule for "better": more than 2 noise and more than 2 se on seeds 0 to 2, with the same sign on the later seeds (`rlvr/analysis.py`).

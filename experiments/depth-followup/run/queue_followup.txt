@@ -1,0 +1,48 @@
+# Follow-up queue (README.md beside run/). Order: G6 and G5 first, the G1 scores of the two middle arms after the
+# first round (their checkpoints upload first), G2, then the G1 scores of the other four arms (they fill the tail).
+# Lines: train <seed> <stem> [key=value ...] | score <name> <checkpoint dir>; see queue_followup.sh.
+score base checkpoints/tree-v1/pt-tree-mix-cf0.0035-s0
+train 0 grid_d4H_mid_s0 rl.reward=partial rl.tag=partial
+train 5 fu_d4H_mid_s5
+train 5 fu_d2H_mid_s5
+train 1 grid_d4H_mid_s1 rl.reward=partial rl.tag=partial
+score d2H_mid_s0 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_mid_s0-G8-s0/ckpt/step-100
+score d2H_mid_s1 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_mid_s1-G8-s1/ckpt/step-100
+score d2H_mid_s2 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_mid_s2-G8-s2/ckpt/step-100
+score d2H_mid_s3 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_mid_s3-G8-s3/ckpt/step-100
+score d2H_mid_s4 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_mid_s4-G8-s4/ckpt/step-100
+score d4H_mid_s0 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_mid_s0-G8-s0/ckpt/step-100
+score d4H_mid_s1 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_mid_s1-G8-s1/ckpt/step-100
+score d4H_mid_s2 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_mid_s2-G8-s2/ckpt/step-100
+score d4H_mid_s3 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_mid_s3-G8-s3/ckpt/step-100
+score d4H_mid_s4 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_mid_s4-G8-s4/ckpt/step-100
+train 2 grid_d4H_mid_s2 rl.reward=partial rl.tag=partial
+train 6 fu_d4H_mid_s6
+train 6 fu_d2H_mid_s6
+train 3 grid_d4H_mid_s3 rl.reward=partial rl.tag=partial
+train 7 fu_d4H_mid_s7
+train 7 fu_d2H_mid_s7
+train 4 grid_d4H_mid_s4 rl.reward=partial rl.tag=partial
+train 0 fu_mix_mid_s0
+train 1 fu_mix_mid_s1
+train 2 fu_mix_mid_s2
+score d2H_low_s0 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_low-G8-s0/ckpt/step-100
+score d2H_low_s1 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_low-G8-s1/ckpt/step-100
+score d2H_low_s2 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_low-G8-s2/ckpt/step-100
+score d2H_low_s3 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_low-G8-s3/ckpt/step-100
+score d2H_low_s4 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_low-G8-s4/ckpt/step-100
+score d2H_high_s0 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_high_s0-G8-s0/ckpt/step-100
+score d2H_high_s1 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_high_s1-G8-s1/ckpt/step-100
+score d2H_high_s2 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_high_s2-G8-s2/ckpt/step-100
+score d2H_high_s3 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_high_s3-G8-s3/ckpt/step-100
+score d2H_high_s4 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d2H_high_s4-G8-s4/ckpt/step-100
+score d4H_low_s0 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_low_s0-G8-s0/ckpt/step-100
+score d4H_low_s1 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_low_s1-G8-s1/ckpt/step-100
+score d4H_low_s2 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_low_s2-G8-s2/ckpt/step-100
+score d4H_low_s3 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_low_s3-G8-s3/ckpt/step-100
+score d4H_low_s4 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_low_s4-G8-s4/ckpt/step-100
+score d4H_high_s0 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_high-G8-s0/ckpt/step-100
+score d4H_high_s1 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_high-G8-s1/ckpt/step-100
+score d4H_high_s2 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_high-G8-s2/ckpt/step-100
+score d4H_high_s3 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_high-G8-s3/ckpt/step-100
+score d4H_high_s4 runs/tree-v1/rl-pt-tree-mix-cf0.0035-s0-grid_d4H_high-G8-s4/ckpt/step-100
