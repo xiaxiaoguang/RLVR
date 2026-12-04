@@ -36,6 +36,7 @@ bash experiments/depth-passrate-grid/run/step0.sh # needs the 15 checkpoints of 
 bash scripts/queue_runs.sh grid 4 experiments/depth-passrate-grid/run/queue_grid_seeds01234.txt rl.gen_batch_size=32
 bash experiments/depth-passrate-grid/run/eval_d34.sh   # after the A/C runs, with D3 and D4 copied there
 # 3. analysis, on a machine with the run folders in runs/tree-v1/
+#    (to download them: section "Experiments and figures" of the repo README)
 .venv/bin/python experiments/depth-passrate-grid/analysis/step0_analysis.py
 .venv/bin/python experiments/depth-passrate-grid/analysis/grid_analysis.py --out <new folder>
 .venv/bin/python experiments/depth-passrate-grid/analysis/d34_analysis.py --out <new folder>

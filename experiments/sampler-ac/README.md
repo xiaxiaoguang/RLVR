@@ -26,5 +26,6 @@ python scripts/build_dataset.py configs/datasets/ac_A_pool.yaml configs/datasets
 # 2. on the rented machine, after scripts/remote_setup.sh
 bash scripts/queue_runs.sh ac 4 experiments/sampler-ac/run/queue_ac_seeds0123.txt rl.gen_batch_size=32 rl.steps=250
 # 3. analysis, with the run folders in runs/tree-v1/
+#    (to download them: section "Experiments and figures" of the repo README)
 .venv/bin/python experiments/sampler-ac/analysis/ac_analysis.py --out <new folder>
 ```

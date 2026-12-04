@@ -197,7 +197,7 @@ python scripts/build_dataset.py configs/datasets/learnability.yaml --model-id pt
 
 ## Experiments and figures
 
-Each experiment has a folder in `experiments/` with a `README.md` (the question, the commands in order). The scripts that ran it are in `run/`, and the scripts that judge it are in `analysis/`. Generic runners stay in `scripts/` (e.g. `queue_runs.sh`, `remote_setup.sh`). Analysis helpers shared between experiments are in `rlvr/analysis.py`. Plots go to `figures/<experiment>/`. Only the CSV file of each plot is in git. A script in the experiment's `analysis/` (for the grid, `plot_figures.py`) draws the PNG and PDF files from the CSV files. It does not need `runs/`, which is not in git.
+Each experiment has a folder in `experiments/` with a `README.md` (the question, the commands in order). The scripts that ran it are in `run/`, and the scripts that judge it are in `analysis/`. Generic runners stay in `scripts/` (e.g. `queue_runs.sh`, `remote_setup.sh`). Analysis helpers shared between experiments are in `rlvr/analysis.py`. Plots go to `figures/<experiment>/`. Only the CSV file of each plot is in git. A script in the experiment's `analysis/` (for the grid, `plot_figures.py`) draws the PNG and PDF files from the CSV files. It does not need `runs/`, which is not in git. The run folders of the grid and of A against C are on Hugging Face, in the private dataset repo [`rlvr-cs291k/rlvr-runs`](https://huggingface.co/datasets/rlvr-cs291k/rlvr-runs), with the layout of `runs/`. Its README gives the download commands.
 
 | Folder | Question |
 | --- | --- |
