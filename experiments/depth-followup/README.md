@@ -148,7 +148,9 @@ Measures:
   a step reached with all earlier lines right).
 - Two signal counts, both reported:
   - Sig_part: groups whose partial rewards are not all equal (`signal_frac` × 64 as logged). With a partial reward,
-    almost every group counts.
+    a group of 8 right answers still has equal rewards, so Sig_part is only a little above Sig_bin. (Corrected
+    2026-12-04, after the runs: this line said that almost every group counts. The runs gave 4,012 of 6,400 groups,
+    about 70 more than Sig_bin; `analysis/g6_analysis.py`.)
   - Sig_bin: groups with both right and wrong final answers, counted again from the logged answers with the binary
     reward (`analysis/followup_signals.py`). M5 of G6 uses Sig_bin, so it compares with the binary runs.
 - `mean_reward` and `reward_d4` in `metrics.jsonl`, and the training reward in `summary.json`, are partial rewards.
@@ -215,7 +217,10 @@ The queue is `run/queue_followup.txt`, with four workers.
 | `run/pull_runs.sh` | On the user's machine: copies the follow-up outputs back every 5 minutes while the queue runs (header). |
 | `analysis/g1_sampled.py` | G1: the measures M1s, M1rs, M5s, M5rs and the comparisons above (header). |
 | `analysis/followup_signals.py` | Signal groups counted again from `rollouts.jsonl`: binary-equivalent (G6) and for each depth (G2). |
-| `analysis/followup_analysis.py` | G5, G6, G2: the comparisons above (stub. Its header lists the measures.) |
+| `analysis/followup_analysis.py` | G5, G6, G2: the measures and comparisons, written before the runs (header only, no code). |
+| `analysis/g5_analysis.py` | G5: the comparisons above (header). |
+| `analysis/g6_analysis.py` | G6: the comparisons above (header). |
+| `analysis/g2_analysis.py` | G2: the comparisons above, and a comparison with the single-depth runs that was not planned (header). |
 
 The sets and their report are in `data/tree-v1/datasets/pt-tree-mix-cf0.0035-s0/` (`fu_*.jsonl`,
 `fu_sets.meta.json`, `fu_sets.report.md`). Their origin is in `data/tree-v1/_provenance.md`.

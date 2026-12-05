@@ -4,7 +4,7 @@
 
 For each (step, problem) row of rollouts.jsonl (G = 8 answers):
   logged   the group's logged rewards are not all equal (what scripts/grpo.py counts as signal_frac; for a run with
-           rl.reward=partial these are partial rewards, so almost every group counts: Sig_part)
+           rl.reward=partial these are partial rewards: Sig_part, a little above Sig_bin)
   binary   the group has both right and wrong final answers, judged again from the logged completions with the
            binary reward of rlvr/rewards.py (task.parse_answer(completion) == problem answer): Sig_bin
 The problems come from the run's dataset file (run_config.yaml data.dataset), the task from its run_config.yaml.

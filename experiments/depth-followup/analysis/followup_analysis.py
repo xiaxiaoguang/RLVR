@@ -24,4 +24,4 @@ The rule: rlvr.analysis.judge, with the se of each measure as its grid script co
   G2: judge on seeds 0-2 only (every verdict at most a candidate); the ratio mix / D-mid on depth-2 M1r.
 Output in --out: report.md, values.csv, comparisons.csv.
 """
-raise SystemExit("not written yet: see the header and README.md (G5, G6, G2)")
+raise SystemExit("header only: the code is in g5_analysis.py, g6_analysis.py and g2_analysis.py beside this file")

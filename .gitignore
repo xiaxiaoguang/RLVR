@@ -47,3 +47,6 @@ core.*
 # (experiments/depth-passrate-grid/analysis/plot_figures.py)
 figures/**/*.png
 figures/**/*.pdf
+
+# uv lock file: the team setup is conda (README.md)
+uv.lock
