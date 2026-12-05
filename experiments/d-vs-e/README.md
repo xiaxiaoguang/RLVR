@@ -37,6 +37,7 @@ SWEEP_NAME=d-vs-e-timing SEEDS=0 bash experiments/d-vs-e/run_seed_order.sh rl.st
 bash experiments/d-vs-e/run_seed_order.sh
 #    to stop after the current seed: touch runs/tree-v1/rl_sweep/d-vs-e/STOP
 # 7. the analysis
+#    (the run folders: to download them, section "Experiments and figures" of the repo README)
 python scripts/de_summary.py --jobs runs/tree-v1/rl_sweep/d-vs-e/jobs.json \
     --baseline-arms de_d2L_500 de_d2H_500 --treatment-arm de_d4H_500 --out-dir runs/tree-v1/rl_sweep/d-vs-e/de
 ```

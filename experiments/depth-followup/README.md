@@ -235,6 +235,9 @@ The sets and their report are in `data/tree-v1/datasets/pt-tree-mix-cf0.0035-s0/
 #    bash experiments/depth-followup/run/pull_runs.sh <port> <host> <scratch folder>
 bash experiments/depth-followup/run/queue_followup.sh followup 4 experiments/depth-followup/run/queue_followup.txt rl.gen_batch_size=32
 # 3. analysis, with the run folders in runs/tree-v1/
+#    (to download them: section "Experiments and figures" of the repo README)
 .venv/bin/python experiments/depth-followup/analysis/g1_sampled.py --out <new folder>
-.venv/bin/python experiments/depth-followup/analysis/followup_analysis.py --out <new folder>
+.venv/bin/python experiments/depth-followup/analysis/g5_analysis.py --out <new folder> --fig figures/depth-followup
+.venv/bin/python experiments/depth-followup/analysis/g6_analysis.py --out <new folder>   # figures: figures/depth-followup
+.venv/bin/python experiments/depth-followup/analysis/g2_analysis.py --out <new folder>   # figures: figures/depth-followup
 ```
